@@ -1,5 +1,5 @@
 // Gấu Hub: lưu sẵn vỏ app để mở được cả khi rớt mạng. Đổi số phiên bản khi sửa app.
-const V = "gauhub-1";
+const V = "gauhub-2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
