@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd84d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gấu Hub">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Gấu Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gọn, vui, chạm là đi — như màn hình app điện thoại
+   IDEA: màn hình chính iPhone dán trên nền caro tím của web trường
+   PICTURE: lưới ô vuông khối màu, mỗi ô một icon vẽ tay to, viền đen đổ bóng cứng
+   COLOUR and TYPE: caro tím, băng vàng, ô hồng/xanh/bạc hà/cam/tím; Baloo 2 cho tên, Be Vietnam Pro cho chữ nhỏ
+   LAYOUT: băng tên nhỏ gọn, tìm + nút sửa một hàng, các nhóm ô 2 cột phone / 4-5 cột máy tính */
+:root{color-scheme:light dark;
+--bg:light-dark(#eadfff,#1b1330);--s1:light-dark(rgba(124,77,214,.16),rgba(170,130,255,.12));
+--ink:light-dark(#16111f,#f3eeff);--line:#16111f;--panel:light-dark(rgba(255,255,255,.72),rgba(30,22,48,.82));
+--yel:#ffd84d;--muted:light-dark(#4d4263,#cbbfe6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;background-color:var(--bg);
+background-image:repeating-linear-gradient(90deg,var(--s1) 0 24px,transparent 24px 48px),repeating-linear-gradient(0deg,var(--s1) 0 24px,transparent 24px 48px)}
+.wrap{max-width:1040px;margin:0 auto;padding:calc(clamp(16px,3vw,36px) + env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-right)) calc(48px + env(safe-area-inset-bottom)) max(4vw,14px,env(safe-area-inset-left))}
+#inst{display:none}#inst.on{display:inline-flex;align-items:center}
+.howto{display:none;margin-top:14px;background:#fff;color:#16111f;border:3px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:600;font-size:15px}.howto.on{display:block}
+.ban{display:flex;align-items:center;gap:14px;background:var(--yel);color:#16111f;border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--line);padding:12px 18px}
+.ban svg{flex:none;width:56px;height:56px}
+h1{font:800 clamp(28px,4.4vw,42px)/1 "Baloo 2",sans-serif;margin:4px 0 0}
+.ban p{margin:2px 0 0;font-size:15px;font-weight:700;opacity:.8}
+.tools{display:flex;gap:10px;margin:20px 0 4px}
+#q{flex:1;font:inherit;font-size:16px;min-height:48px;padding:10px 14px;border:3px solid var(--line);border-radius:14px;background:#fff;color:#16111f}
+.pill{flex:none;font:800 16px "Baloo 2",sans-serif;min-height:48px;padding:6px 16px;border:3px solid var(--line);border-radius:14px;background:#fff;color:#16111f;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.pill[aria-pressed=true]{background:#16111f;color:var(--yel)}
+.pill:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+:focus-visible{outline:3px solid #7c4dd6;outline-offset:3px}
+.grp{margin-top:26px;background:var(--panel);border:3px solid var(--line);border-radius:24px;padding:16px clamp(12px,2vw,20px) 20px;backdrop-filter:blur(2px)}
+h2{font:800 22px/1 "Baloo 2",sans-serif;margin:0 0 14px;display:flex;align-items:center;gap:8px}
+h2 i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--line);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr;gap:12px}}
+.t{position:relative;display:flex;flex-direction:column;gap:6px;min-height:150px;padding:14px;border:3px solid var(--line);border-radius:20px;box-shadow:5px 5px 0 var(--line);color:#16111f;text-decoration:none;cursor:pointer;text-align:left;font:inherit;transition:transform .12s,box-shadow .12s}
+a.t:hover,button.t:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+.t:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--line)}
+.ic{width:52px;height:52px;background:#fff;border:2.5px solid var(--line);border-radius:14px;display:grid;place-items:center}
+.ic svg{width:34px;height:34px}
+.nm{font:800 18px/1.12 "Baloo 2",sans-serif;margin-top:auto}
+.ds{font-size:13px;line-height:1.35;font-weight:500;opacity:.85}
+.t.off{background:repeating-linear-gradient(135deg,#fff 0 10px,#f1ecf8 10px 20px)!important;border-style:dashed;box-shadow:none;opacity:.9}
+.t.off .ds{color:#b0186a;font-weight:700;opacity:1}
+.hs{position:absolute;top:10px;right:10px;font:800 12px "Be Vietnam Pro",sans-serif;background:var(--yel);border:2px solid var(--line);border-radius:999px;padding:1px 8px}
+.cp{position:absolute;top:8px;right:8px;width:40px;height:40px;border:2.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.cp svg{width:20px;height:20px}
+.cp+.hs{right:56px;top:16px}
+body.edit .t{animation:wig .35s ease-in-out infinite alternate}
+body.edit .cp{display:none}
+body.edit .t::after{content:"Sửa";position:absolute;top:8px;right:8px;font:800 13px "Be Vietnam Pro",sans-serif;background:#16111f;color:#fff;border-radius:999px;padding:2px 10px}
+body.edit .hs{display:none}
+@keyframes wig{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){body.edit .t{animation:none}.t{transition:none}}
+.addt{background:#fff;border-style:dashed;box-shadow:none;align-items:center;justify-content:center;text-align:center}
+.addt .nm{margin:0}
+.empty{font-weight:700;margin-top:24px}
+.foot{margin-top:26px;font-size:14px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.foot button{font:700 14px "Be Vietnam Pro",sans-serif;min-height:44px;padding:6px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:#16111f;cursor:pointer}
+dialog{border:3px solid var(--line);border-radius:22px;box-shadow:8px 8px 0 var(--line);padding:20px;width:min(480px,94vw);background:#fff;color:#16111f}
+dialog::backdrop{background:rgba(22,17,31,.55)}
+dialog form{display:grid;gap:12px}
+dialog h3{margin:0;font:800 24px "Baloo 2",sans-serif}
+dialog label{font-weight:700;font-size:14px;display:grid;gap:4px}
+dialog input,dialog select,dialog textarea{font:inherit;font-size:16px;min-height:46px;padding:8px 12px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#16111f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.row button{font:800 16px "Baloo 2",sans-serif;min-height:46px;padding:4px 16px;border:2.5px solid var(--line);border-radius:12px;background:#fff;color:#16111f;cursor:pointer}
+.row .ok{background:var(--yel)}.row .rm{background:#ffd1df;margin-right:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16111f;color:var(--yel);padding:10px 18px;border-radius:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="ban">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="14" cy="15" r="10" fill="#a06b3c" stroke="#16111f" stroke-width="3"/><circle cx="50" cy="15" r="10" fill="#a06b3c" stroke="#16111f" stroke-width="3"/><circle cx="32" cy="36" r="24" fill="#c08550" stroke="#16111f" stroke-width="3"/><circle cx="24" cy="32" r="3" fill="#16111f"/><circle cx="40" cy="32" r="3" fill="#16111f"/><ellipse cx="32" cy="44" rx="9" ry="7" fill="#f3d3b0" stroke="#16111f" stroke-width="2.5"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#16111f"/><circle cx="18" cy="42" r="3.5" fill="#ff8fc8"/><circle cx="46" cy="42" r="3.5" fill="#ff8fc8"/></svg>
+    <div><h1>Gấu Hub</h1><p>Mọi web của cô Ponee, chạm là vô</p></div>
+  </header>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Tìm web…" aria-label="Tìm web">
+    <button class="pill" id="inst" type="button" style="background:var(--yel)">Cài app</button>
+    <button class="pill" id="ed" type="button" aria-pressed="false">Sửa</button>
+  </div>
+  <p class="howto" id="howto">📲 Cài lên iPhone: mở trang này bằng <b>Safari</b> → bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b>. <button class="pill" id="hx" type="button" style="min-height:36px;font-size:14px">Ok</button></p>
+  <main id="list"></main>
+  <div class="foot"><span>Chép danh sách qua máy khác:</span><button id="exp" type="button">Copy dữ liệu</button><button id="imp" type="button">Dán dữ liệu</button></div>
+</div>
+
+<dialog id="dlg"><form id="f">
+  <h3 id="dt">Thêm web</h3>
+  <label>Tên<input id="fn" required maxlength="40"></label>
+  <label>Link<input id="fu" type="url" placeholder="https://…"></label>
+  <label>Ghi chú ngắn<input id="fw" maxlength="60"></label>
+  <div class="two"><label>Nhóm<select id="fg"></select></label><label>Icon<select id="fi"></select></label></div>
+  <label style="display:flex;gap:8px;align-items:center"><input id="fh" type="checkbox" style="min-height:0;width:22px;height:22px"> Link gửi học sinh</label>
+  <div class="row"><button class="rm" type="button" id="del">Xoá</button><button type="button" id="cancel">Huỷ</button><button class="ok" type="submit">Lưu</button></div>
+</form></dialog>
+<dialog id="dio"><form id="fio">
+  <h3 id="iot">Dữ liệu</h3>
+  <textarea id="iox" rows="7"></textarea>
+  <div class="row"><button type="button" id="ioc">Đóng</button><button class="ok" type="submit" id="iok">Dùng dữ liệu này</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const S='fill="none" stroke="#16111f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+ book:`<path ${S} d="M5 7c4-2 8-2 11 1 3-3 7-3 11-1v18c-4-2-8-2-11 1-3-3-7-3-11-1z"/><path ${S} d="M16 8v18"/>`,
+ key:`<circle ${S} cx="11" cy="16" r="6"/><path ${S} d="M17 16h11M24 16v5M28 16v4"/>`,
+ table:`<rect ${S} x="4" y="6" width="24" height="20" rx="3"/><path ${S} d="M4 12h24M4 19h24M12 6v20"/>`,
+ users:`<circle ${S} cx="12" cy="11" r="4"/><circle ${S} cx="22" cy="12" r="3"/><path ${S} d="M4 26c1-5 4-7 8-7s7 2 8 7M20 19c4 0 7 2 8 6"/>`,
+ school:`<path ${S} d="M4 13 16 6l12 7M7 14v12h18V14M13 26v-6h6v6"/><path ${S} d="M16 6V2l4 1-4 1"/>`,
+ code:`<path ${S} d="m11 9-7 7 7 7M21 9l7 7-7 7M18 6l-4 20"/>`,
+ cal:`<rect ${S} x="4" y="7" width="24" height="20" rx="3"/><path ${S} d="M4 13h24M10 4v6M22 4v6M10 18h3M15 18h3M20 18h3M10 22h3"/>`,
+ folder:`<path ${S} d="M4 9a2 2 0 0 1 2-2h6l3 3h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>`,
+ check:`<rect ${S} x="5" y="5" width="22" height="22" rx="4"/><path ${S} d="m10 16 4 4 8-9"/>`,
+ link:`<path ${S} d="M13 19a5 5 0 0 0 7 0l5-5a5 5 0 0 0-7-7l-2 2M19 13a5 5 0 0 0-7 0l-5 5a5 5 0 0 0 7 7l2-2"/>`};
+const ICN={book:"Sách",key:"Chìa khoá",table:"Bảng điểm",users:"Người",school:"Trường",code:"Code",cal:"Lịch",folder:"Thư mục",check:"Tích",link:"Link"};
+const COPY=`<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="#16111f" stroke-width="2.4"/><path d="M5 15V6a1 1 0 0 1 1-1h9" fill="none" stroke="#16111f" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const GROUPS=[
+ {id:"ontap",name:"Gấu Ôn Tập",col:"#ff9fd0"},
+ {id:"diem",name:"Sổ điểm & theo dõi",col:"#a6f0c6"},
+ {id:"truong",name:"Web trường",col:"#cdb8ff"},
+ {id:"vnedu",name:"vnEdu & giáo án",col:"#9fd8ff"},
+ {id:"khac",name:"Khác",col:"#ffc08a"}];
+const DEF=[
+ {id:"hs",g:"ontap",i:"book",h:1,n:"Ôn tập (học sinh)",w:"Link gửi cho lớp",u:"https://script.google.com/macros/s/AKfycbypg7LEwcyUY1K3DBqHKD9yFbUPsNbrDbu864oJGiNBNIzqbR51D_HiXy2hLddJp0_Z/exec"},
+ {id:"gv",g:"ontap",i:"key",n:"Trang giáo viên",w:"Giao bài, xem ai chưa làm",u:"https://script.google.com/macros/s/AKfycbypg7LEwcyUY1K3DBqHKD9yFbUPsNbrDbu864oJGiNBNIzqbR51D_HiXy2hLddJp0_Z/exec?gv"},
+ {id:"sd1",g:"diem",i:"table",n:"Sổ điểm (lớp ?)",w:"",u:""},
+ {id:"td",g:"diem",i:"users",n:"Theo dõi GVCN",w:"",u:""},
+ {id:"tcm",g:"diem",i:"check",n:"Tổ chuyên môn",w:"",u:""},
+ {id:"canva",g:"truong",i:"school",h:1,n:"Web trường (Canva)",w:"Bản Canva đang chạy",u:"https://edtechcorner.my.canva.site/thptbaoloclamdong"},
+ {id:"new",g:"truong",i:"school",h:1,n:"Web trường mới",w:"Cổng truy cập trên GitHub",u:"https://tusizhere.github.io/BAO-LOC-HIGHSCHOOL/"},
+ {id:"admin",g:"truong",i:"key",n:"Admin web trường",w:"Trang quản trị, chỉ cô dùng",u:""},
+ {id:"tkb",g:"truong",i:"cal",h:1,n:"Thời khoá biểu",w:"Mở là thấy lịch hôm nay",u:"https://tusizhere.github.io/ExportHTML/tra-cuu.html"},
+ {id:"gh",g:"truong",i:"code",n:"Code web mới",w:"Repo GitHub, đừng gửi ai",u:"https://github.com/tusizhere/BAO-LOC-HIGHSCHOOL"},
+ {id:"vn",g:"vnedu",i:"check",n:"vnEdu",w:"Sổ điểm, sổ đầu bài",u:"https://vnedu.vn"},
+ {id:"drv",g:"vnedu",i:"folder",n:"Drive KHBD",w:"",u:""}];
+const KEY="gauhub.app";
+let items;try{items=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(items))items=DEF.map(x=>({...x}));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u||"")?u:"";
+const $=id=>document.getElementById(id);
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1600)};
+let edit=false;
+function tile(it,col){
+  const u=safe(it.u),ic=`<span class="ic"><svg viewBox="0 0 32 32">${IC[it.i]||IC.link}</svg></span>`;
+  const body=`${ic}<span class="nm">${esc(it.n)}</span><span class="ds">${u?esc(it.w):"Chưa có link"}</span>`;
+  if(edit||!u)return `<button type="button" class="t${u?"":" off"}" style="background:${col}" data-edit="${esc(it.id)}">${body}</button>`;
+  return `<div style="position:relative"><a class="t" style="background:${col}" href="${esc(u)}" target="_blank" rel="noopener">${body}</a>`+
+   `<button class="cp" type="button" data-copy="${esc(it.id)}" aria-label="Copy link ${esc(it.n)}">${COPY}</button>${it.h?'<span class="hs">HS</span>':""}</div>`;
+}
+function render(){
+  document.body.classList.toggle("edit",edit);
+  const q=$("q").value.trim().toLowerCase();
+  const show=items.filter(i=>!q||(i.n+" "+i.w).toLowerCase().includes(q));
+  let html=GROUPS.map(g=>{
+    const xs=show.filter(i=>(GROUPS.some(x=>x.id===i.g)?i.g:"khac")===g.id);
+    if(!xs.length&&!(edit&&g.id==="khac"))return "";
+    return `<section class="grp"><h2><i style="background:${g.col}"></i>${g.name}</h2><div class="grid">${xs.map(i=>tile(i,g.col)).join("")}${edit&&g.id==="khac"?`<button type="button" class="t addt" id="add"><span class="nm">+ Thêm web</span></button>`:""}</div></section>`}).join("");
+  if(!html)html=`<p class="empty">Không thấy web nào tên “${esc(q)}”.</p>`;
+  $("list").innerHTML=html;
+}
+$("fg").innerHTML=GROUPS.map(g=>`<option value="${g.id}">${g.name}</option>`).join("");
+$("fi").innerHTML=Object.keys(IC).map(k=>`<option value="${k}">${ICN[k]}</option>`).join("");
+let editing=null;
+function openDlg(it){
+  editing=it||null;$("dt").textContent=it?"Sửa web":"Thêm web";
+  $("fn").value=it?.n||"";$("fu").value=it?.u||"";$("fw").value=it?.w||"";$("fg").value=it?.g||"khac";$("fi").value=it?.i||"link";$("fh").checked=!!it?.h;
+  $("del").style.visibility=it?"visible":"hidden";$("dlg").showModal();
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.id==="add")return openDlg(null);
+  if(t.dataset.edit)return openDlg(items.find(i=>i.id===t.dataset.edit));
+  if(t.dataset.copy){const i=items.find(x=>x.id===t.dataset.copy);try{await navigator.clipboard.writeText(i.u);toast("Đã copy link 🐻")}catch(_){toast("Không copy được, giữ lâu vào ô để copy")}}
+});
+$("ed").onclick=()=>{edit=!edit;$("ed").setAttribute("aria-pressed",edit);$("ed").textContent=edit?"Xong":"Sửa";render()};
+$("cancel").onclick=()=>$("dlg").close();
+$("del").onclick=()=>{if(editing){items=items.filter(i=>i!==editing);save();render();toast("Đã xoá")}$("dlg").close()};
+$("f").addEventListener("submit",e=>{e.preventDefault();
+  const v={n:$("fn").value.trim(),u:$("fu").value.trim(),w:$("fw").value.trim(),g:$("fg").value,i:$("fi").value,h:$("fh").checked?1:0};
+  if(editing)Object.assign(editing,v);else items.push({id:"x"+Date.now(),...v});
+  save();render();$("dlg").close();toast("Đã lưu");
+});
+$("q").addEventListener("input",render);
+$("exp").onclick=()=>{$("iot").textContent="Copy đoạn này, qua máy kia bấm Dán dữ liệu";$("iox").value=JSON.stringify(items);$("iok").style.display="none";$("dio").showModal();$("iox").select()};
+$("imp").onclick=()=>{$("iot").textContent="Dán dữ liệu từ máy kia vào đây";$("iox").value="";$("iok").style.display="";$("dio").showModal()};
+$("ioc").onclick=()=>$("dio").close();
+$("fio").addEventListener("submit",e=>{e.preventDefault();try{const d=JSON.parse($("iox").value);if(!Array.isArray(d))throw 0;
+  items=d.filter(x=>x&&x.n).map((x,k)=>({id:String(x.id||"i"+k),n:String(x.n),u:String(x.u||""),w:String(x.w||""),g:String(x.g||"khac"),i:String(x.i||"link"),h:x.h?1:0}));
+  save();render();$("dio").close();toast("Đã nhập")}catch(_){toast("Dữ liệu không đúng")}});
+render();
+let dp=null;const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!standalone&&ios)$("inst").classList.add("on");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!standalone)$("inst").classList.add("on")});
+addEventListener("appinstalled",()=>{$("inst").classList.remove("on");toast("Cài xong rồi 🐻")});
+$("inst").onclick=async()=>{if(dp){dp.prompt();await dp.userChoice;dp=null;$("inst").classList.remove("on")}else $("howto").classList.add("on")};
+$("hx").onclick=()=>$("howto").classList.remove("on");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
