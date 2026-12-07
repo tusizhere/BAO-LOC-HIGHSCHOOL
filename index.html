@@ -200,6 +200,53 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wheel{transform-origin:center;transform-box:fill-box;animation:spin .5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* =========================================================
+   CUTE PACK 🌈 — mỗi mục 1 tông màu, dịu mắt (xóa khối này là về bản cũ)
+   ========================================================= */
+:root{--r:16px}
+/* mỗi mục: --bc = màu banner + ô icon, --bt = màu nhạt cho nút */
+#thidua{--bc:var(--yellow);--bt:#FFF6CF}
+#tienich{--bc:var(--cyan);--bt:#E3F7FF}
+#hocsinh{--bc:var(--pink);--bt:#FFEAF6}
+#tcm{--bc:var(--lime);--bt:#F2FFE0}
+#lienhe{--bc:var(--orange);--bt:#FFF0E6}
+
+/* header: 2 sticker nhỏ đứng yên */
+.head{position:relative}
+.head::before,.head::after{position:absolute;font-size:1.8rem;line-height:1;-webkit-text-stroke:1.5px var(--ink)}
+.head::before{content:"★";color:var(--yellow);left:8%;top:22px}
+.head::after{content:"♥";color:#FF7DBE;right:9%;top:48px}
+.frame{border-radius:20px}
+
+/* banner */
+.banner h2{background:var(--bc,var(--yellow));border-radius:var(--r)}
+.banner .chk{border-radius:18px;box-shadow:3px 3px 0 var(--ink)}
+
+/* nút: nền nhạt cùng tông mục, ô icon màu đậm */
+.btn{background:var(--bt,#fff);border-radius:var(--r)}
+.btn:hover,.btn:active{background:var(--bc,#FFF1E8)}
+.btn .ic{background:var(--bc,#FFE3D1);border-radius:12px}
+.btn .num{background:var(--bc);color:var(--ink);border:2.5px solid var(--ink)}
+.btn.main{background:var(--bc)}
+.btn.main .num{background:#fff}
+
+/* chọn vai */
+.pick{border-radius:20px}
+.vai button{border-radius:18px}
+.vai button.on{background:var(--yellow)}
+
+/* lớp học */
+.panel{border-radius:20px}
+.tabs button{border-radius:14px}
+.search{border-radius:999px}
+.khoi h3 span{border-radius:999px}
+.key{border-radius:12px}
+.key:hover,.key:active{background:var(--c)}
+
+.red,.toast{border-radius:var(--r)}
+.cp{border-radius:20px;background:var(--bt)}
+.cp h3{border-radius:999px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:360px){.keys{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -554,11 +601,11 @@ const lk=h=>h?`href="${esc(h)}"${ext(h)?' target="_blank" rel="noopener"':''}`:'
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 
 $('#menu').innerHTML=CONFIG.menu.map(m=>
-  `<a class="btn${m.href?'':' soon'}" data-ai="${m.ai}" ${lk(m.href)}><span class="ic">${ICONS[m.icon]}</span>${esc(m.label)}</a>`).join('');
+  `<a class="btn${m.href?'':' soon'}" data-ai="${m.ai}" style="--bg:var(${m.color})" ${lk(m.href)}><span class="ic">${ICONS[m.icon]}</span>${esc(m.label)}</a>`).join('');
 $('#tcmList').innerHTML=CONFIG.toChuyenMon.map(t=>
-  {const m=t.name.match(/^(\d+)\.\s*(.*)$/);return `<a class="btn${m?'':' main'}" ${lk(t.href)}><span class="num">${m?m[1]:'Σ'}</span>${esc(m?m[2]:t.name)}</a>`}).join('');
+  {const m=t.name.match(/^(\d+)\.\s*(.*)$/);return `<a class="btn${m?'':' main'}" style="--bg:var(${t.color})" ${lk(t.href)}><span class="num">${m?m[1]:'Σ'}</span>${esc(m?m[2]:t.name)}</a>`}).join('');
 $('#tdList').innerHTML=CONFIG.thiDua.nut.map(m=>{const h=CONFIG.thiDua.web+(m.vai?'?vai='+m.vai:'');
-  return `<a class="btn" data-ai="${m.ai}" ${lk(h)}><span class="ic">${ICONS[m.icon]}</span>${esc(m.label)}</a>`}).join('');
+  return `<a class="btn" data-ai="${m.ai}" style="--bg:var(${m.color})" ${lk(h)}><span class="ic">${ICONS[m.icon]}</span>${esc(m.label)}</a>`}).join('');
 $('#bgh').href=CONFIG.thiDua.web+'?vai=bgh';
 $('#dkHS').href=CONFIG.formHS; $('#dkTCM').href=CONFIG.formTCM;
 
@@ -583,7 +630,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('#q').addEventListener('input',renderClasses);renderClasses();
 
 /* liên hệ */
-$('#contact').innerHTML=CONFIG.campuses.map(c=>`<div class="cp" style="--c:var(--yellow)"><h3>${c.name}</h3><p>📍 ${esc(c.addr)}<br>☎️ <a href="tel:${c.phone.replace(/\s/g,'')}">${esc(c.phone)}</a><br>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>`).join('');
+$('#contact').innerHTML=CONFIG.campuses.map(c=>`<div class="cp" style="--c:var(${c.color})"><h3>${c.name}</h3><p>📍 ${esc(c.addr)}<br>☎️ <a href="tel:${c.phone.replace(/\s/g,'')}">${esc(c.phone)}</a><br>✉️ <a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>`).join('');
 /* chọn vai: chỉ hiện mục của vai đó, nhớ lựa chọn trên máy */
 function chonVai(v){
   document.querySelectorAll('#vai button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
