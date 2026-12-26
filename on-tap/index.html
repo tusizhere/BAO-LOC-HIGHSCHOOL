@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gấu Ôn Tập</title>
+<meta name="description" content="Ôn tập Tiếng Anh cùng Gấu: làm bài, xem điểm">
+<meta name="theme-color" content="#5e1840">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gấu Ôn Tập">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a1530;--do:#c92c73;--do-d:#8f1f56;--hong:#5e1840;--kem:#FFF4E2;--vien:#e0a94f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;font:600 16px/1.5 Quicksand,system-ui,sans-serif;color:var(--ink);background:var(--kem)}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.top{flex:none;display:flex;align-items:center;gap:8px;background:var(--hong);border-bottom:3px solid #e0a94f;
+  padding:calc(env(safe-area-inset-top) + 4px) calc(env(safe-area-inset-right) + 10px) 4px calc(env(safe-area-inset-left) + 10px)}
+.top img{width:38px;height:38px;border-radius:11px}
+.top b{flex:1;min-width:0;font:800 20px/1.7 'Baloo 2',sans-serif;color:#fff;white-space:nowrap}
+.top button{min-width:44px;height:44px;border:2px solid var(--do);border-radius:14px;background:#fff;color:var(--do-d);font:700 15px 'Baloo 2',sans-serif;padding:0 12px}
+.top svg{display:block;width:20px;height:20px}
+main{position:relative;flex:1;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.phu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background-color:var(--kem);
+  background-image:linear-gradient(90deg,rgba(255,157,180,.2) 50%,transparent 50%),linear-gradient(rgba(255,157,180,.2) 50%,transparent 50%);background-size:40px 40px}
+.phu img{width:190px;height:190px;object-fit:contain}
+.phu h1{font:800 26px/1.2 'Baloo 2',sans-serif;margin:12px 0 4px;color:var(--do-d)}
+.phu p{margin:0 0 18px;max-width:30ch}
+#cho img{animation:nhun 1.3s ease-in-out infinite}
+@keyframes nhun{50%{transform:translateY(-10px)}}
+.nut{border:0;border-radius:16px;background:var(--do);color:#fff;font:700 18px 'Baloo 2',sans-serif;min-height:50px;padding:8px 26px;box-shadow:0 4px 0 var(--do-d)}
+.nut:active{transform:translateY(3px);box-shadow:0 1px 0 var(--do-d)}
+.nut.nhat{background:#fff;color:var(--do-d);box-shadow:inset 0 0 0 2px var(--vien)}
+#bao{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--do);border-radius:18px;padding:8px 14px;font-size:14.5px;line-height:1.35}
+#bao img{width:52px;height:56px;object-fit:contain}
+dialog{width:min(400px,calc(100vw - 32px));border:2px solid var(--vien);border-radius:24px;padding:20px;color:var(--ink);background:var(--kem);text-align:center}
+dialog::backdrop{background:rgba(93,28,52,.55)}
+dialog img{width:104px;height:104px;object-fit:contain}
+dialog .lg{border-radius:26px}
+dialog h2{font:800 22px/1.2 'Baloo 2',sans-serif;color:var(--do-d);margin:6px 0 8px}
+dialog p{margin:0 0 16px}
+dialog ol{text-align:left;padding-left:22px;margin:0 0 16px;line-height:1.75}
+.hang{display:flex;gap:10px}.hang .nut{flex:1;padding:8px 10px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo.webp" alt="">
+  <b>Gấu Ôn Tập</b>
+  <button id="nutCai" type="button" hidden>Cài app</button>
+  <button id="nutTai" type="button" aria-label="Tải lại" title="Tải lại"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9L20 8.5"/><path d="M20 3.5v5h-5"/></svg></button>
+</header>
+<main>
+  <iframe id="khung" title="Gấu Ôn Tập" allow="autoplay; clipboard-write; fullscreen"></iframe>
+  <div class="phu" id="cho" role="status"><img src="img/doc-sach.webp" alt=""><h1>Gấu đang mở sách…</h1><p id="choChu">Đợi Gấu xíu nha.</p></div>
+  <div class="phu" id="matMang" hidden><img src="img/mat-mang.webp" alt=""><h1>Mất mạng rồi!</h1><p>Em bật wifi hoặc 4G lên, có mạng là Gấu tự mở bài.</p><button class="nut" id="thuLai" type="button">Thử lại</button></div>
+  <div id="bao" role="status" hidden><img src="img/mat-mang.webp" alt=""><span>Đang mất mạng. Em cứ để yên màn hình này, đừng tắt app, bật mạng lại nha.</span></div>
+</main>
+
+<dialog id="hoiTai"><img src="img/nhay-mat.webp" alt=""><h2>Tải lại trang?</h2><p>Bài đang làm dở sẽ mất. Đang làm bài kiểm tra mà tải lại là tính bỏ dở đó.</p>
+  <div class="hang"><button class="nut" id="thoi" type="button">Ở lại</button><button class="nut nhat" id="taiLuon" type="button">Tải lại</button></div></dialog>
+<dialog id="moiCai"><img class="lg" src="icon-192.png" alt=""><h2>Cài app Gấu Ôn Tập</h2><p>Bấm vào Gấu ở màn hình chính là vô học liền, khỏi tìm link.</p>
+  <div class="hang"><button class="nut" id="caiLien" type="button">Cài app</button><button class="nut nhat" id="deSau" type="button">Để sau</button></div></dialog>
+<dialog id="huongDan"><img src="img/nhay-mat.webp" alt=""><h2 id="hdTen"></h2><ol id="hdBuoc"></ol><button class="nut" id="dongHd" type="button">Em hiểu rồi</button></dialog>
+
+<script>
+// Link web app của Gấu. Triển khai lại bằng "Phiên bản mới" thì link này giữ nguyên.
+const EXEC = "https://script.google.com/macros/s/AKfycbypg7LEwcyUY1K3DBqHKD9yFbUPsNbrDbu864oJGiNBNIzqbR51D_HiXy2hLddJp0_Z/exec?app=1";
+const $ = id => document.getElementById(id);
+const khung = $("khung");
+let daMo = false, dangMo = false, hen;
+
+function mo() {
+  if (!navigator.onLine) { $("cho").hidden = true; $("matMang").hidden = false; return; }
+  $("matMang").hidden = true; $("cho").hidden = false;
+  $("choChu").textContent = "Đợi Gấu xíu nha.";
+  daMo = false; dangMo = true;
+  clearTimeout(hen);
+  hen = setTimeout(() => { $("choChu").textContent = "Mạng hơi chậm, Gấu vẫn đang mở. Lâu quá thì em bấm nút tải lại ở góc trên."; }, 15000);
+  khung.src = EXEC;
+}
+khung.addEventListener("load", () => {
+  if (!dangMo) return;
+  dangMo = false; daMo = true; clearTimeout(hen); $("cho").hidden = true;
+});
+
+// Đang làm bài mà rớt mạng: chỉ báo, không đụng vào trang để khỏi mất bài
+addEventListener("offline", () => { if (daMo) $("bao").hidden = false; });
+addEventListener("online", () => { $("bao").hidden = true; if (!daMo) mo(); });
+$("thuLai").onclick = mo;
+
+$("nutTai").onclick = () => daMo ? $("hoiTai").showModal() : mo();
+$("thoi").onclick = () => $("hoiTai").close();
+$("taiLuon").onclick = () => { $("hoiTai").close(); $("bao").hidden = true; mo(); };
+
+// Cài app
+const ua = navigator.userAgent;
+const laIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const trongChat = /zalo|fban|fbav|fb_iab|messenger|instagram|tiktok|musical_ly/i.test(ua);
+const daCai = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const HD = {
+  chat: ["Mở bằng trình duyệt trước nha", ["Bấm nút ⋯ ở góc trên", `Chọn “Mở bằng trình duyệt” (${laIOS ? "Safari" : "Chrome"})`, "Bấm lại nút Cài app"]],
+  ios: ["Cài app trên iPhone", ["Mở trang này bằng Safari", "Bấm nút Chia sẻ (ô vuông có mũi tên lên)", "Chọn “Thêm vào MH chính”", "Bấm Thêm"]],
+  khac: ["Cài app", ["Mở trang này bằng Chrome", "Bấm nút ⋮ ở góc trên", "Chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”", "Bấm Cài đặt"]]
+};
+let loiMoi = null;
+$("nutCai").hidden = !!daCai;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); loiMoi = e; });
+addEventListener("appinstalled", () => { $("nutCai").hidden = true; });
+$("nutCai").onclick = () => {
+  if (loiMoi) { loiMoi.prompt(); loiMoi = null; return; }
+  const [ten, buoc] = HD[trongChat ? "chat" : laIOS ? "ios" : "khac"];
+  $("hdTen").textContent = ten;
+  $("hdBuoc").replaceChildren(...buoc.map(b => Object.assign(document.createElement("li"), { textContent: b })));
+  $("huongDan").showModal();
+};
+// Vào từ nút "Tải app" trên web (link có #cai) thì mời cài luôn
+$("deSau").onclick = () => $("moiCai").close();
+$("caiLien").onclick = () => { $("moiCai").close(); $("nutCai").onclick(); };
+if (location.hash === "#cai" && !daCai) $("moiCai").showModal();
+$("dongHd").onclick = () => $("huongDan").close();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+mo();
+</script>
+</body>
+</html>

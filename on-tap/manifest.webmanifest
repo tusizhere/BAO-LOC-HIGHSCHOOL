@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Gấu Ôn Tập",
+  "short_name": "Gấu Ôn Tập",
+  "description": "Ôn tập Tiếng Anh cùng Gấu: làm bài, xem điểm",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF4E2",
+  "theme_color": "#5e1840",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
