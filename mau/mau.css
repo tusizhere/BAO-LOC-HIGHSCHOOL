@@ -1,0 +1,17 @@
+/* lớp mẫu: cùng màu, cùng con gấu với trang chủ */
+:root{--ink:#4F1730!important;--ol:#4F1730!important;--side:#6B2A86!important;--vi:#8F4FB5!important;--lav:#C9A0F2!important;--cream:#FFF9F0!important;--gold:#FFCB45!important;--yel:#FFCB45!important;--pk:#FF9CC8!important;--cy:#86D3F5!important;--mint2:#96DFB4!important;--rose2:#FFB3D4!important}
+body{background:linear-gradient(90deg,rgba(117,64,168,.32) 50%,transparent 50%),linear-gradient(rgba(117,64,168,.32) 50%,transparent 50%),#CDB2EC!important;background-size:56px 56px!important;color:#4F1730!important}
+body::before,h1::after,body::after{display:none!important}
+#mauBar{background:#FFF3DC!important;color:#4F1730!important;font:600 14px Lexend,sans-serif!important;padding:9px 12px!important;border-bottom:3px solid #4F1730!important}
+.hd{background-image:none!important;padding-left:14px!important}
+.kpi{background-image:none!important}
+.sub{border-radius:14px!important;font-size:14px!important}
+.gk-hello{color:#4F1730!important;border-color:#4F1730!important;font-family:Lexend,sans-serif!important}
+.gk-nx{background:#FFCB45!important;color:#4F1730!important;border-color:#4F1730!important}
+#gkImg{width:auto!important;height:120px!important}
+#vLogin h1,.t-to #s1 p a,.t-gv #swTT{display:none}
+#choInfo{color:#fff!important}
+.t-bgh .kpis{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+.t-gv .tabs .pill{font-size:13px!important;padding:6px 2px!important}
+[class^=t-] .wrap::after{background-size:contain!important;background-position:center!important}
+html,body{cursor:url(../assets/chuot/tro.png) 3 1,auto}a,button,label,select,.pill,.chip,.tog,.toB{cursor:url(../assets/chuot/bam.png) 13 1,pointer!important}input{cursor:url(../assets/chuot/go.png) 15 15,text}

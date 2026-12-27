@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#A98CF2">
+<meta name="theme-color" content="#8343A3">
 <title>THPT Bảo Lộc · Hệ thống thi đua</title>
-<meta name="claude:search" content="Trang chủ dành cho điện thoại của một trường THPT, kiểu máy tính retro Y2K màu tím lưới ô vuông: mỗi mục là một folder hồng có gấu nâu ló đầu ra, bấm vào mở thành cửa sổ thanh tiêu đề hồng có nút X. Có ô tìm nhanh lớp và tổ, chọn vai giáo viên, học sinh, phụ huynh hay tổ trưởng, gấu nói Hello hướng dẫn từng bước như Duolingo, thanh tác vụ dưới đáy.">
+<meta name="claude:search" content="Trang chủ của một trường THPT, thiết kế như tấm chăn vá nhiều màu: gấu bông đeo kính đứng trên mép chăn, nền caro tím, mỗi mục là một miếng vải khâu chỉ có hình đính vải. Có ô tìm lớp, chọn vai, thời khóa biểu xem ngay trong trang, khu quản trị có lớp mẫu, câu động viên và thanh điều hướng dưới đáy.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/avatar-180.png">
-<link rel="preload" as="image" href="assets/bear/wave.webp">
+<link rel="preload" as="image" href="assets/st/gau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Lexend:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --ol:#32183F;--vi:#7540A8;--deep:#5B2DA8;--lav:#C9B2FB;--lav2:#EEE5FF;--grid:#A98CF2;--line:#BFA7FA;
+  --ol:#4F1730;--vi:#7540A8;--deep:#5B2DA8;--lav:#C9B2FB;--lav2:#EEE5FF;--grid:#A98CF2;--line:#BFA7FA;
   --pink:#F7AEDF;--pink2:#EE82CB;--hot:#E35DB4;--paper:#FFF8FD;--gold:#FFCC3D;--cyan:#7FD8EE;--mint:#AEE8C8;
   --sh:4px 4px 0 var(--ol);--r:16px;
   --mono:"IBM Plex Mono",ui-monospace,monospace;--head:"Baloo 2","Lexend",system-ui,sans-serif;
@@ -239,6 +239,7 @@ summary .ic{width:30px;height:30px;flex:none}
 .toast .ic{width:22px;height:22px}
 .fold .peek{display:block}
 </style>
+<link rel="stylesheet" href="chan-va.css">
 </head>
 <body>
 
@@ -246,88 +247,54 @@ summary .ic{width:30px;height:30px;flex:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <pattern id="gg" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#C7A6F2"/><rect width="4" height="8" fill="#8E5CC8" opacity=".75"/><rect width="8" height="4" fill="#8E5CC8" opacity=".75"/></pattern>
-    <symbol id="s-spark" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12 16 13 13 16 12 23 11 16 8 13 1 12 8 11 11 8 12 1Z" fill="#fff" stroke="#32183F" stroke-width="1.6" stroke-linejoin="round"/></symbol>
-    <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 4l5 10 11 1.6-8 7.8 2 11L20 29l-10 5.4 2-11-8-7.8L15 14z" fill="#FFCC3D" stroke="#32183F" stroke-width="2.6" stroke-linejoin="round"/></symbol>
-    <symbol id="s-cloud" viewBox="0 0 84 46"><path d="M14 42H68A12 12 0 0 0 67 18 17 17 0 0 0 36 11 13 13 0 0 0 13 23 10 10 0 0 0 14 42Z" fill="#FFF1FB" stroke="#32183F" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 36H62" stroke="#F7AEDF" stroke-width="3" stroke-linecap="round"/></symbol>
-    <symbol id="s-heart" viewBox="0 0 32 30"><path d="M16 27C6 20 2 15 3 9 4 4 10 2 13.5 6L16 9l2.5-3C22 2 28 4 29 9 30 15 26 20 16 27Z" fill="#FF8FCB" stroke="#32183F" stroke-width="2.4" stroke-linejoin="round"/></symbol>
-    <symbol id="s-leaf" viewBox="0 0 70 90"><g stroke="#32183F" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 88Q34 50 44 4" fill="none"/><path d="M35 70Q16 68 6 54Q24 50 35 62Z" fill="#8FD3E6"/><path d="M36 56Q54 52 62 38Q44 36 36 48Z" fill="#B79CF5"/><path d="M38 40Q22 36 16 22Q32 20 39 32Z" fill="#8FD3E6"/><path d="M40 28Q56 22 60 8Q46 8 41 20Z" fill="#B79CF5"/></g></symbol>
-    <symbol id="s-flower" viewBox="0 0 64 64"><g stroke="#32183F" stroke-width="2.2"><g fill="#fff"><ellipse cx="32" cy="12" rx="8" ry="11"/><ellipse cx="32" cy="52" rx="8" ry="11"/><ellipse cx="12" cy="32" rx="11" ry="8"/><ellipse cx="52" cy="32" rx="11" ry="8"/><ellipse cx="18" cy="18" rx="8" ry="11" transform="rotate(-45 18 18)"/><ellipse cx="46" cy="46" rx="8" ry="11" transform="rotate(-45 46 46)"/><ellipse cx="46" cy="18" rx="8" ry="11" transform="rotate(45 46 18)"/><ellipse cx="18" cy="46" rx="8" ry="11" transform="rotate(45 18 46)"/></g><circle cx="32" cy="32" r="12" fill="#FFCC3D"/></g><circle cx="27.5" cy="30" r="1.8" fill="#32183F"/><circle cx="36.5" cy="30" r="1.8" fill="#32183F"/><path d="M27 35Q32 40 37 35" fill="none" stroke="#32183F" stroke-width="2" stroke-linecap="round"/></symbol>
-    <symbol id="s-burst" viewBox="0 0 100 100"><path d="M50 2 58 30 84 14 72 40 98 50 72 60 84 86 58 70 50 98 42 70 16 86 28 60 2 50 28 40 16 14 42 30Z" fill="#D9C6FF" stroke="#32183F" stroke-width="2.6" stroke-linejoin="round"/></symbol>
-    <symbol id="s-mg" viewBox="0 0 24 24"><g fill="none" stroke="#32183F" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" fill="#FFF1A8"/><path d="M15.5 15.5 21 21"/></g></symbol>
+    <symbol id="s-spark" viewBox="0 0 24 24"><path d="M12 1C13 8 16 11 23 12 16 13 13 16 12 23 11 16 8 13 1 12 8 11 11 8 12 1Z" fill="#fff" stroke="#4F1730" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 4l5 10 11 1.6-8 7.8 2 11L20 29l-10 5.4 2-11-8-7.8L15 14z" fill="#FFCC3D" stroke="#4F1730" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="s-cloud" viewBox="0 0 84 46"><path d="M14 42H68A12 12 0 0 0 67 18 17 17 0 0 0 36 11 13 13 0 0 0 13 23 10 10 0 0 0 14 42Z" fill="#FFF1FB" stroke="#4F1730" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 36H62" stroke="#F7AEDF" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="s-heart" viewBox="0 0 32 30"><path d="M16 27C6 20 2 15 3 9 4 4 10 2 13.5 6L16 9l2.5-3C22 2 28 4 29 9 30 15 26 20 16 27Z" fill="#FF8FCB" stroke="#4F1730" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+    <symbol id="s-leaf" viewBox="0 0 70 90"><g stroke="#4F1730" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 88Q34 50 44 4" fill="none"/><path d="M35 70Q16 68 6 54Q24 50 35 62Z" fill="#8FD3E6"/><path d="M36 56Q54 52 62 38Q44 36 36 48Z" fill="#B79CF5"/><path d="M38 40Q22 36 16 22Q32 20 39 32Z" fill="#8FD3E6"/><path d="M40 28Q56 22 60 8Q46 8 41 20Z" fill="#B79CF5"/></g></symbol>
+    <symbol id="s-flower" viewBox="0 0 64 64"><g stroke="#4F1730" stroke-width="2.2"><g fill="#fff"><ellipse cx="32" cy="12" rx="8" ry="11"/><ellipse cx="32" cy="52" rx="8" ry="11"/><ellipse cx="12" cy="32" rx="11" ry="8"/><ellipse cx="52" cy="32" rx="11" ry="8"/><ellipse cx="18" cy="18" rx="8" ry="11" transform="rotate(-45 18 18)"/><ellipse cx="46" cy="46" rx="8" ry="11" transform="rotate(-45 46 46)"/><ellipse cx="46" cy="18" rx="8" ry="11" transform="rotate(45 46 18)"/><ellipse cx="18" cy="46" rx="8" ry="11" transform="rotate(45 18 46)"/></g><circle cx="32" cy="32" r="12" fill="#FFCC3D"/></g><circle cx="27.5" cy="30" r="1.8" fill="#4F1730"/><circle cx="36.5" cy="30" r="1.8" fill="#4F1730"/><path d="M27 35Q32 40 37 35" fill="none" stroke="#4F1730" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="s-burst" viewBox="0 0 100 100"><path d="M50 2 58 30 84 14 72 40 98 50 72 60 84 86 58 70 50 98 42 70 16 86 28 60 2 50 28 40 16 14 42 30Z" fill="#D9C6FF" stroke="#4F1730" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+    <symbol id="s-mg" viewBox="0 0 24 24"><g fill="none" stroke="#4F1730" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5" fill="#FFF1A8"/><path d="M15.5 15.5 21 21"/></g></symbol>
   </defs>
 </svg>
 
-<!-- lấp lánh nền -->
-<svg class="bgd tw" style="left:4%;top:18%;width:22px;height:22px"><use href="#s-spark"/></svg>
-<svg class="bgd tw" style="right:5%;top:46%;width:18px;height:18px;animation-delay:-1s"><use href="#s-spark"/></svg>
-<svg class="bgd tw" style="left:7%;top:72%;width:16px;height:16px;animation-delay:-1.8s"><use href="#s-spark"/></svg>
-
 <div class="desk" id="top">
-
-  <header class="top win">
-    <img src="assets/logo.webp" alt="Logo THPT Bảo Lộc">
-    <h1>THPT BẢO LỘC<small id="who">Chọn vai để xem mục của bạn</small></h1>
-    <button class="ava" id="avaBtn" aria-label="Chọn vai"><span id="avaArt"></span></button>
+  <header class="dinh">
+    <div class="ten win"><img src="assets/logo.webp" alt="Logo THPT Bảo Lộc"><div><h1>THPT Bảo Lộc</h1><small id="clock">--</small></div></div>
+    <button id="lapBtn" type="button" aria-pressed="false"></button>
   </header>
 
-  <span class="clock"><i></i><span id="clock">--</span></span>
-
-  <!-- HERO -->
-  <div class="stack">
-    <section class="win hero" aria-label="Chào mừng">
-      <div class="bar"><span class="bi" data-ic="school"></span><span class="t">chao-mung.exe</span><span class="wbtn" aria-hidden="true"><span>–</span><span>□</span><span class="x">✕</span></span></div>
-      <div class="scene">
-        <svg class="leaves" viewBox="0 0 360 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <use href="#s-leaf" x="-14" y="150" width="90" height="120" transform="rotate(-18 30 210)"/>
-          <use href="#s-leaf" x="160" y="170" width="80" height="110" transform="rotate(22 200 225)"/>
-          <use href="#s-leaf" x="300" y="-10" width="80" height="110" transform="rotate(160 340 45)"/>
-          <use href="#s-spark" x="150" y="40" width="20" height="20"/>
-          <use href="#s-spark" x="20" y="250" width="14" height="14"/>
-          <use href="#s-star" x="128" y="238" width="26" height="26"/>
-        </svg>
-        <div class="htxt">
-          <span class="hi">Chào mừng đến với</span>
-          <h2>Hệ thống thi đua</h2>
-          <em>THPT Bảo Lộc</em>
+  <main>
+    <div class="tren">
+      <div class="stack"><section class="win hero" aria-label="Chào mừng">
+        <div class="bar"><span class="bi"><img src="assets/ic/home.webp" alt=""></span><span class="t">chao-mung.exe</span><span class="wbtn" aria-hidden="true"><span>–</span><span>□</span><span class="x">✕</span></span></div>
+        <div class="canh">
+          <img class="tr" src="assets/ic/school.webp" alt="">
+          <img class="cay" src="assets/ic/plant.webp" alt="">
+          <img class="sp" src="assets/ic/spark.webp" alt="">
+          <div class="chao"><p>Chào mừng đến với</p><h2>Hệ thống<br>thi đua</h2></div>
+          <button id="hello">Gấu chỉ cho!</button>
+          <div class="gau"><div><img src="assets/st/gau.webp" alt="Gấu bông đeo kính, cài nơ tím" width="612" height="920">
+      <svg class="chop" viewBox="0 0 612 920" aria-hidden="true"><clipPath id="mi"><ellipse cx="252.300" cy="397" rx="21.500" ry="30"/><ellipse cx="390.300" cy="397" rx="21.500" ry="30"/></clipPath><g clip-path="url(#mi)"><path d="M200 350h240v90H200z" fill="#CF8480"/><ellipse cx="323" cy="427" rx="63" ry="42" fill="#FFD6C9"/></g><path d="M233 396q19 17 38 0M371 396q19 17 38 0" fill="none" stroke="#5A1A33" stroke-width="7" stroke-linecap="round"/></svg></div></div>
         </div>
-        <div class="hbear" id="hbear"></div>
-        <button class="hello" id="hello" aria-label="Xem hướng dẫn từng bước">
-          <svg><use href="#s-burst"/></svg><b>Hello!</b>
-        </button>
-      </div>
-      <div class="prog"><i id="progI"></i></div>
-      <div class="player">
-        <p id="quote">Cùng nhau nỗ lực, tỏa sáng nhé!</p>
-        <div class="pb">
-          <button id="qPrev" aria-label="Câu trước"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11 2 4 8l7 6z" fill="#32183F"/></svg></button>
-          <button id="qNext" class="pl" aria-label="Câu tiếp"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 2l7 6-7 6z" fill="#32183F"/></svg></button>
+        <div class="prog"><i id="progI"></i></div>
+        <div class="cau"><button id="qPrev" aria-label="Câu trước"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11 2 4 8l7 6z" fill="#4F1730"/></svg></button><p id="quote">Cùng nhau nỗ lực, tỏa sáng nhé!</p><button id="qNext" aria-label="Câu tiếp"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 2l7 6-7 6z" fill="#4F1730"/></svg></button></div>
+      </section></div>
+      <div class="ben">
+        <div class="find" id="find">
+          <label><svg width="26" height="26" aria-hidden="true"><use href="#s-mg"/></svg><input id="q" type="search" placeholder="Tìm lớp, tổ, tiện ích" autocomplete="off" aria-label="Tìm nhanh lớp, tổ, tiện ích"></label>
+          <ul class="res" id="res" hidden></ul>
         </div>
+        <section class="win wv" aria-label="Bạn là ai?">
+          <div class="bar"><span class="bi"><img src="assets/ic/ph.webp" alt=""></span><span class="t">Bạn là ai?</span><span class="wbtn" aria-hidden="true"><span>–</span><span>□</span><span class="x">✕</span></span></div>
+          <div id="vai"></div>
+        </section>
       </div>
-    </section>
-  </div>
-
-  <!-- TÌM NHANH -->
-  <div class="find" id="find">
-    <span class="mg" aria-hidden="true"><svg width="28" height="28"><use href="#s-mg"/></svg></span>
-    <label><input id="q" type="search" placeholder="Tìm nhanh..." autocomplete="off" aria-label="Tìm nhanh lớp, tổ, tiện ích"></label>
-    <ul class="res" id="res" hidden></ul>
-  </div>
-
-  <!-- BẠN LÀ AI -->
-  <section class="win vai" id="vai">
-    <div class="bar"><span class="bi" data-ic="users"></span><span class="t">Bạn là ai?</span><span class="wbtn" aria-hidden="true"><span class="x">✕</span></span></div>
-    <div class="roles" id="roles"></div>
-    <p class="goiy" id="goiy">Chạm vào vai của bạn, trang sẽ chỉ hiện mục dành cho bạn.</p>
-  </section>
-
-  <!-- FOLDER -->
-  <h2 class="sec-t"><svg width="26" height="26"><use href="#s-star"/></svg>Mục của trường</h2>
-  <section class="folders" id="folders" aria-label="Các mục"></section>
-
-  <div class="foot">
-    <span class="fschool" data-ic="school"></span>
-    <p>© <span id="yr"></span> THPT Bảo Lộc · Cơ sở 1 và Cơ sở 2</p>
-  </div>
+    </div>
+    <h2 class="bang"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5H296L278 32 296 59H4L22 32Z" fill="#8F4FD6" stroke="#4F1730" stroke-width="5" stroke-linejoin="round"/><path d="M26 14H274M26 50H274" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6" opacity=".85"/></svg><span>Mục của trường</span></h2>
+    <section class="folders" id="folders" aria-label="Các mục"></section>
+  </main>
+  <div class="foot"><div class="hang" aria-hidden="true"><img src="assets/gau/sleepy.webp" alt=""><img src="assets/gau/sit.webp" alt=""><img src="assets/gau/wave2.webp" alt=""></div><p>© <span id="yr"></span> THPT Bảo Lộc</p></div>
 </div>
 
 <!-- THANH TÁC VỤ -->
@@ -360,7 +327,7 @@ summary .ic{width:30px;height:30px;flex:none}
    bearSit() gấu ngồi cả người, bearHead() mặt gấu, ic('home') icon nút
    ========================================================= */
 const ART=(()=>{
-const OL='#32183F',FUR='#C99573',FUR2='#B47C5B',EAR='#F3D0B3',MZ='#FCE9D6',CK='#F58FAE',GL='#6B3FA0',AU='#E8B43A';
+const OL='#4F1730',FUR='#C99573',FUR2='#B47C5B',EAR='#F3D0B3',MZ='#FCE9D6',CK='#F58FAE',GL='#6B3FA0',AU='#E8B43A';
 const S=`stroke="${OL}" stroke-linejoin="round" stroke-linecap="round"`;
 
 /* mắt theo tâm trạng */
@@ -488,7 +455,6 @@ return {bear,bearSit,bearHead,ic};
 const CONFIG = {
   /* Tiện ích: ai = vai được thấy (gv / hs / ph) */
   menu: [
-    { label:"Thời khóa biểu",     href:"https://tusizhere.github.io/ExportHTML/tra-cuu.html", color:"--lav",  icon:"calendar", ai:"gv hs ph" },
     { label:"Lịch công tác tuần", href:"", color:"--lime", icon:"note", ai:"gv" }      // dán link lịch công tác vào href
   ],
 
@@ -598,14 +564,12 @@ const CONFIG = {
   ]
 };
 
-/* Thông báo: thêm dòng vào đây, ví dụ { t:"Họp hội đồng thứ 2", d:"23/12" } */
-const NEWS = [];
 
 const ROLES = [
-  { v:"gv", label:"Giáo viên", ic:"books" },
-  { v:"hs", label:"Học sinh",  ic:"pencil" },
-  { v:"ph", label:"Phụ huynh", ic:"heart" },
-  { v:"tt", label:"Tổ trưởng", ic:"clip" }
+  { v:"gv", label:"Giáo viên", ic:"kinh", c:"#D9BCF8" },
+  { v:"hs", label:"Học sinh",  ic:"balo", c:"#96DFB4" },
+  { v:"ph", label:"Phụ huynh", ic:"ph", c:"#FFB3D4" },
+  { v:"tt", label:"Tổ trưởng", ic:"star", c:"#FFB787" }
 ];
 
 const QUOTES = [
@@ -616,13 +580,14 @@ const QUOTES = [
 
 /* folder: id cũng là tên trên thanh địa chỉ (#thidua...) */
 const FOLDERS = [
-  { id:"thidua",   label:"Sổ thi đua",      bear:"trophy",    ic:"ic-trophy", deco:"stars" },
-  { id:"tienich",  label:"Tiện ích",        bear:"suitcase",    ic:"ic-clip",   deco:"clouds" },
-  { id:"lop",      label:"Sổ theo dõi lớp", bear:"clipboard",    ic:"ic-users",  deco:"leaf", ai:"gv" },
-  { id:"tcm",      label:"Tổ chuyên môn",   bear:"grad",    ic:"books",     deco:"flower", ai:"gv" },
-  { id:"thongbao", label:"Thông báo",       bear:"excited", ic:"ic-bell",   deco:"spark" },
-  { id:"lienhe",   label:"Liên hệ",         bear:"sit",   ic:"ic-phone",  deco:"hearts" },
-  { id:"huongdan", label:"Hướng dẫn",       bear:"",      ic:"ic-help",   deco:"cloud2" }
+  { id:"thidua",   label:"Sổ thi đua",      ic:"trophy", v:"#C9A0F2", k:"to c" },
+  { id:"tkb",      label:"Thời khóa biểu",  ic:"cal",    v:"#FF9CC8" },
+  { id:"lop",      label:"Sổ theo dõi lớp", ic:"book",   v:"#86D3F5", ai:"gv" },
+  { id:"tcm",      label:"Tổ chuyên môn",   ic:"users",  v:"#96DFB4", k:"c", ai:"gv" },
+  { id:"tienich",  label:"Tiện ích",        ic:"clip",   v:"#FFA56B" },
+  { id:"quantri",  label:"Quản trị",        ic:"khoa",   v:"#FFCB45", ai:"gv" },
+  { id:"lienhe",   label:"Liên hệ",         ic:"phone",  v:"#FF9088", k:"c" },
+  { id:"huongdan", label:"Hướng dẫn",       ic:"help",   v:"#86D3F5", k:"to be" }
 ];
 
 {
@@ -634,11 +599,14 @@ const lk=h=>h?`href="${esc(h)}"${ext(h)?' target="_blank" rel="noopener"':''}`:'
 const BEAR={trophy:'trophy',celebrate:'trophy',student:'grad',graduate:'grad',backpack:'grad',laptop:'suitcase',mug:'suitcase',megaphone:'point',
   search:'clipboard',checklist:'clipboard',writing:'clipboard',folder:'clipboard',podium:'excited',books:'excited',reading:'excited',calendar:'excited',heart:'excited',
   teaching:'point',idea:'point',thinking:'point',phone:'wave',neutral:'wave',sitting:'sit',sleepy:'sleepy',stressed:'sad'};
-const M=(n,alt='')=>{n=n.replace(/^bear-/,'');return `<img class="bear" src="assets/bear/${BEAR[n]||n}.webp" alt="${alt}" loading="lazy" decoding="async">`};
+const GAU={trophy:'trophy',cal:'excited',book:'clipboard',users:'grad',clip:'suitcase',khoa:'sit',phone:'wave',help:'point',point:'point',tra:'clipboard',mail:'wave',bell:'wave2',home:'wave2',paw:'wave2'};
+const G=n=>{n=String(n||'').replace(/^bear-/,'');return GAU[n]||BEAR[n]||'sit'};
+const M=(n,alt='')=>`<span class="gb"><img src="assets/gau/${G(n)}.webp" alt="${alt}" decoding="async"></span>`;
 const ICOF={'ic-trophy':'trophy','ic-clip':'clip','ic-users':'users','ic-bell':'bell','ic-phone':'phone','ic-help':'help','ic-mail':'mail','ic-home':'home','ic-cal':'cal','bub-excl':'excl','bub-q':'help','bear-q':'users','ic-folder':'clip'};
-const K=n=>ART.ic(ICOF[n]||n);
+const ICON='bell book books cal chart folder heart help home hs laptop mail openbook paw pencil ph phone pin star trophy users'.split(' ');
+const K=n=>{n={'ic-cal':'cal','ic-home':'home','ic-clip':'clip','ic-help':'help','bub-q':'help','bear-q':'users','ic-users':'users'}[n]||ICOF[n]||n;n={kinh:'openbook',balo:'hs',clip:'pencil',khoa:'laptop',tra:'chart',ptag:'pin'}[n]||n;return ICON.includes(n)?`<img class="ic" src="assets/ic/${n}.webp" alt="" decoding="async">`:ART.ic(n)};
 $$('[data-ic]').forEach(e=>e.innerHTML=ART.ic(e.dataset.ic));
-$('#avaArt').innerHTML=M('app','Ava Gấu Nâu');$('#hbear').innerHTML=M('wave','Gấu Nâu vẫy tay chào');
+
 const use=(id,st,cls='')=>`<svg class="d ${cls}" style="${st}" aria-hidden="true"><use href="#s-${id}"/></svg>`;
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').toLowerCase();
 function toast(m){const t=$('#toast');t.innerHTML=`${K('paw')}${esc(m)}`;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000)}
@@ -662,29 +630,19 @@ if(!reduce)setInterval(()=>{qt+=5;if(qt>100)showQ(qi+1);$('#progI').style.width=
 /* vai */
 let role=get('bl-vai')||'';
 const sees=ai=>{if(!ai||!role)return true;const r=role==='tt'?'hs':role;return String(ai).split(/\s+/).includes(r)};
-$('#roles').innerHTML=ROLES.map(r=>`<button class="role" data-v="${r.v}" aria-pressed="false">${K(r.ic)}${r.label}</button>`).join('');
+$('#vai').innerHTML=ROLES.map(r=>`<button class="role" style="--v:${r.c}" data-v="${r.v}" aria-pressed="false">${K(r.ic)}${r.label}</button>`).join('');
 
 /* folder */
-const DECO={
-  stars:use('star','right:-6px;top:-12px;width:30px;height:30px','fl')+use('star','right:22px;top:-26px;width:20px;height:20px','fl')+use('spark','left:-4px;top:30%;width:16px;height:16px','tw'),
-  clouds:use('cloud','left:-14px;bottom:30%;width:60px;height:34px','fl')+use('cloud','right:-16px;bottom:8%;width:52px;height:30px','fl'),
-  leaf:use('leaf','left:-14px;bottom:4%;width:44px;height:58px')+use('leaf','right:-12px;top:-4px;width:36px;height:48px;transform:scaleX(-1)')+use('spark','right:20px;bottom:-6px;width:14px;height:14px','tw'),
-  flower:use('flower','right:-10px;top:-16px;width:46px;height:46px','fl')+use('leaf','left:-12px;top:2px;width:34px;height:44px'),
-  spark:use('spark','left:-6px;top:-8px;width:22px;height:22px','tw')+use('spark','right:-4px;top:24%;width:16px;height:16px','tw')+use('heart','right:4px;bottom:-4px;width:22px;height:21px','fl'),
-  hearts:use('heart','left:-8px;top:-6px;width:26px;height:24px','fl')+use('heart','right:-6px;top:30%;width:20px;height:19px','fl')+use('spark','right:16px;top:-14px;width:16px;height:16px','tw'),
-  cloud2:use('cloud','right:-14px;top:-8px;width:56px;height:31px','fl')+use('star','left:-6px;bottom:12%;width:24px;height:24px','fl')
-};
-const BACK=`<svg class="b" viewBox="0 0 200 150" aria-hidden="true"><path d="M12 24Q12 14 22 14H70Q77 14 81 20L88 30H178Q188 30 188 40V140H12Z" fill="#EE82CB" stroke="#32183F" stroke-width="3" stroke-linejoin="round"/><rect x="30" y="30" width="140" height="80" rx="4" fill="#fff" stroke="#32183F" stroke-width="2.6" transform="rotate(-3 100 70)"/><path d="M48 52H150M48 64H130" stroke="#E9DDFF" stroke-width="4" stroke-linecap="round" transform="rotate(-3 100 70)"/></svg>`;
-const FRONT=`<svg class="f" viewBox="0 0 200 150" aria-hidden="true"><path d="M28 64H189Q197 64 195 72L181 140Q179 146 172 146H10Q3 146 5 139L20 71Q21 64 28 64Z" fill="#F9B6E6" stroke="#32183F" stroke-width="3" stroke-linejoin="round"/><path d="M32 74H180" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/><path d="M12 134H172" stroke="#EE82CB" stroke-width="3" stroke-linecap="round"/></svg>`;
-$('#folders').innerHTML=FOLDERS.map(f=>`<button class="fd" data-id="${f.id}"${f.ai?` data-ai="${f.ai}"`:''} aria-label="Mở ${esc(f.label)}">
-  <span class="fold">${BACK}${f.bear?`<span class="peek">${M(f.bear)}</span>`:""}${FRONT}${DECO[f.deco]||''}</span>
-  <span class="lbl">${esc(f.label)}</span></button>`).join('');
-$('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b)return;
-  b.classList.add('opening');setTimeout(()=>{b.classList.remove('opening');go(b.dataset.id)},reduce?0:230)});
+
+const MF={thidua:'#FF9CC8',tkb:'#FFCB45',lop:'#86D3F5',tcm:'#96DFB4',tienich:'#FFA56B',quantri:'#C9A0F2',lienhe:'#FF9088',huongdan:'#FFCB45'};
+const thu=f=>`<span class="fold" style="--f:${MF[f.id]||'#FF9CC8'}"><svg class="b" viewBox="0 0 200 150" aria-hidden="true"><path class="sau" d="M12 24Q12 14 22 14H70Q77 14 81 20L88 30H178Q188 30 188 40V140H12Z"/><rect x="30" y="32" width="140" height="80" rx="4" fill="#fff" stroke="#4F1730" stroke-width="3.500" transform="rotate(-3 100 70)"/></svg><img class="peek" src="assets/gau/${G(f.ic)}.webp" alt="" decoding="async"><span class="f"><svg viewBox="0 0 200 150" aria-hidden="true"><path class="truoc" d="M18 72H182Q193 72 192 82L188 138Q187 147 178 147H22Q13 147 12 138L8 82Q7 72 18 72Z"/><path d="M22 82H178" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg>${K(f.ic)}</span></span>`;
+$('#folders').innerHTML=FOLDERS.map(f=>{const the=f.href?'a':'button';return `<${the} class="fd" ${f.href?lk(f.href):`data-id="${f.id}"`}${f.ai?` data-ai="${f.ai}"`:''}>${thu(f)}<b class="lbl">${esc(f.label)}</b></${the}>`}).join('');
+$('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b||!b.dataset.id)return;
+  b.classList.add('opening');setTimeout(()=>{b.classList.remove('opening');go(b.dataset.id)},reduce&&!document.documentElement.classList.contains('lap')?0:420)});
 
 /* ---------- nội dung từng cửa sổ ---------- */
 const TD=CONFIG.thiDua;
-const tkb=CONFIG.menu.find(m=>/Thời khóa biểu/i.test(m.label)), lct=CONFIG.menu.find(m=>/Lịch công tác/i.test(m.label));
+const lct=CONFIG.menu.find(m=>/Lịch công tác/i.test(m.label));
 const nLop=Object.values(CONFIG.classLinks).reduce((s,o)=>s+Object.values(o).filter(Boolean).length,0);
 const tdColor={'--orange':'#FFD9BC','--lime':'#E3F7C0','--cyan':'#CFF0FA'};
 const tdIc={check:'ic-clip',people:'ic-users',note:'pencil'};
@@ -694,45 +652,117 @@ const tdBtns=()=>TD.nut.map(m=>{const ai=m.ai+(/^Tổ trưởng/.test(m.label)?'
   return {m,ai,h:TD.web+(m.vai?'?vai='+m.vai:'')}}).filter(x=>!role||sees(x.ai)||(role==='tt'&&/\btt\b/.test(x.ai)));
 
 const VIEW={
-  thidua:()=>head('bear-trophy','Sổ thi đua','Tổ trưởng nhập điểm, GVCN duyệt, học sinh và phụ huynh xem điểm.')+
+  thidua:()=>head('trophy','Sổ thi đua','Tổ trưởng nhập điểm, GVCN duyệt, học sinh và phụ huynh xem điểm.')+
     `<div class="list"><a class="btn big" ${lk(TD.web)}>${K('trophy')}<div><b>Sổ thi đua HK2</b><span>Bấm để mở sổ thi đua của trường</span></div><span class="go">›</span></a>`+
     tdBtns().map(x=>`<a class="btn" style="--c:${tdColor[x.m.color]||'#EADCF9'}" ${lk(x.h)}>${K(tdIc[x.m.icon]||'ic-clip')}${esc(x.m.label)}<span class="go">›</span></a>`).join('')+`</div>`+
-    (role?`<p class="note">Đang hiện nút dành cho ${esc(ROLES.find(r=>r.v===role).label.toLowerCase())}. Đổi vai ở mục "Bạn là ai?" ngoài trang chủ.</p>`:''),
+    (role?`<p class="note">Đang hiện nút dành cho ${esc(ROLES.find(r=>r.v===role).label.toLowerCase())}. Đổi vai ở hàng ngay dưới ô tìm kiếm.</p>`:''),
   tienich:()=>{const T=[
-      {l:"Thời khóa biểu",i:"cal",h:tkb&&tkb.href,c:"#E3D2F7"},
+      {l:"Thời khóa biểu",i:"cal",open:"tkb",c:"#E3D2F7"},
       {l:"Lịch công tác tuần",i:"pencil",h:lct&&lct.href,c:"#FFF0B8",ai:lct&&lct.ai},
       {l:"Thống kê thi đua",i:"trophy",h:TD.web,c:"#CFF0FA"},
       {l:"Sổ theo dõi lớp",i:"users",open:"lop",c:"#FBD6EA",ai:"gv"}
     ].filter(t=>sees(t.ai));
-    return head('suitcase','Tiện ích nhanh','Mấy món hay dùng nhất, bấm là mở.')+`<div class="tiles">`+
+    return head('clip','Tiện ích nhanh','Mấy món hay dùng nhất, bấm là mở.')+`<div class="tiles">`+
     T.map(t=>t.open?`<button class="tile" style="--c:${t.c}" data-open="${t.open}">${K(t.i)}${esc(t.l)}</button>`
       :`<a class="tile${t.h?'':' soon'}" style="--c:${t.c}" ${lk(t.h)}>${K(t.i)}${esc(t.l)}</a>`).join('')+`</div>`},
-  lop:()=>head('clipboard','Sổ theo dõi lớp',`<b>${nLop}</b> lớp đã có sổ. Sổ chỉ mở cho Gmail đã đăng kí.`)+
+  lop:()=>head('book','Sổ theo dõi lớp',`<b>${nLop}</b> lớp đã có sổ. Sổ chỉ mở cho Gmail đã đăng kí.`)+
     `<div class="tabs" id="tabs"><button data-cs="cs1" class="${cs==='cs1'?'on':''}">Cơ sở 1</button><button data-cs="cs2" class="${cs==='cs2'?'on':''}">Cơ sở 2</button></div>
     <label class="srch"><svg width="22" height="22"><use href="#s-mg"/></svg><input id="cq" type="search" placeholder="Tìm lớp, ví dụ 10A3" autocomplete="off" aria-label="Tìm lớp"></label>
     <div id="classWrap"></div><a class="cta" ${lk(CONFIG.formHS)}>Đăng kí Gmail GVCN và HS để mở sổ</a>`,
-  tcm:()=>head('grad','Tổ chuyên môn','Sổ của từng tổ, mở bằng Gmail đã đăng kí.')+`<div class="list">`+
+  tcm:()=>head('users','Tổ chuyên môn','Sổ của từng tổ, mở bằng Gmail đã đăng kí.')+`<div class="list">`+
     CONFIG.toChuyenMon.map(t=>{const m=t.name.match(/^(\d+)\.\s*(.*)$/);
       return `<a class="btn" style="--c:${tcmColor[t.color]||'#EADCF9'}" ${lk(t.href)}><span class="num">${m?m[1]:'Σ'}</span>${esc(m?m[2]:t.name)}<span class="go">›</span></a>`}).join('')+
     `</div><a class="cta" ${lk(CONFIG.formTCM)}>Nhập email để mở sổ tổ chuyên môn</a>`,
-  thongbao:()=>head('excited','Thông báo mới','')+(NEWS.length
-    ?`<div class="list">${NEWS.map(n=>`<div class="btn" style="--c:#fff">${K('pin')}<span>${esc(n.t)}</span><span class="go" style="font-size:14px">${esc(n.d||'')}</span></div>`).join('')}</div>`
-    :`<div class="empty">${M('bear-sleepy')}<p>Chưa có thông báo mới nè.</p></div>`),
-  lienhe:()=>head('sit','Liên hệ','Văn phòng hai cơ sở của trường.')+CONFIG.campuses.map((c,i)=>`<div class="cs" style="--c:${['#CFF0FA','#FBD6EA'][i%2]}"><h3>${esc(c.name)}</h3>
+  quantri:()=>head('khoa','Quản trị','')+`<div class="cua">`+
+    [['mau','books','#96DFB4','Lớp mẫu','Dữ liệu giả, bấm thử thoải mái'],['kiemtra','tra','#FFCB45','Kiểm tra','Cần mật khẩu'],['rieng','folder','#FF9CC8','Khu riêng','Cần mật khẩu']]
+    .map(x=>`<button class="va" style="--v:${x[2]}" data-open="${x[0]}">${K(x[1])}<span><b>${x[3]}</b>${x[4]}</span></button>`).join('')+`</div>`,
+  mau:()=>`<div class="tabs ba" id="mauTab">${MAU.map((m,i)=>`<button data-mau="${m[0]}" class="${i?'':'on'}">${m[1]}</button>`).join('')}</div><div class="khung" id="khung"></div>`,
+  kiemtra:()=>`<div class="khung" id="khung"></div>`,
+  rieng:()=>`<div class="khung" id="khung"></div>`,
+  tkb:()=>`<label class="srch"><svg width="22" height="22"><use href="#s-mg"/></svg><input id="tq" type="search" placeholder="Tìm lớp hoặc thầy cô" autocomplete="off" aria-label="Tìm lớp hoặc thầy cô"></label><div id="tkbBox"></div>`,
+  lienhe:()=>head('phone','Liên hệ','Văn phòng hai cơ sở của trường.')+CONFIG.campuses.map((c,i)=>`<div class="cs" style="--c:${['#CFF0FA','#FBD6EA'][i%2]}"><h3>${esc(c.name)}</h3>
     <p>${K('pin')}${esc(c.addr)}</p>
     <p>${K('ic-phone')}<a href="tel:${esc(c.phone.replace(/\s/g,''))}">${esc(c.phone)}</a></p>
     <p>${K('ic-mail')}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>`).join(''),
-  huongdan:()=>head('point','Hướng dẫn','Gấu chỉ từng bước, bấm nút xanh là xem.')+
+  huongdan:()=>head('help','Hướng dẫn','Gấu chỉ từng bước, bấm nút xanh là xem.')+
     `<button class="btn" style="--c:#C8F5A8" id="startG">${K('bub-excl')}Xem hướng dẫn từng bước<span class="go">›</span></button><div style="height:14px"></div>
-    <details><summary>${K('bub-q')}Xem điểm thi đua thế nào?</summary><p>Chọn vai ở mục "Bạn là ai?", rồi mở folder Sổ thi đua và bấm nút của mình. Học sinh và phụ huynh xem điểm, tổ trưởng nhập điểm tổ, GVCN duyệt.</p></details>
-    <details><summary>${K('bub-q')}Không mở được sổ lớp?</summary><p>Sổ chỉ mở cho Gmail đã đăng kí. GVCN và học sinh bấm nút hồng "Đăng kí Gmail" trong folder Sổ theo dõi lớp, rồi đợi được cấp quyền.</p></details>
-    <details><summary>${K('bub-q')}Đổi vai đã chọn?</summary><p>Chạm vai khác ở mục "Bạn là ai?" ngoài trang chủ. Chạm lại vai đang chọn để xem tất cả các mục.</p></details>
+    <details><summary>${K('bub-q')}Xem điểm thi đua thế nào?</summary><p>Chọn vai ở hàng dưới ô tìm kiếm, rồi mở ô Sổ thi đua và bấm nút của mình. Học sinh và phụ huynh xem điểm, tổ trưởng nhập điểm tổ, GVCN duyệt.</p></details>
+    <details><summary>${K('bub-q')}Không mở được sổ lớp?</summary><p>Sổ chỉ mở cho Gmail đã đăng kí. GVCN và học sinh bấm nút hồng "Đăng kí Gmail" trong ô Sổ theo dõi lớp, rồi đợi được cấp quyền.</p></details>
+    <details><summary>${K('bub-q')}Đổi vai đã chọn?</summary><p>Chạm vai khác ở hàng ngay dưới ô tìm kiếm. Chạm lại vai đang chọn để xem tất cả các mục.</p></details>
     <details><summary>${K('bub-q')}Tìm nhanh một lớp?</summary><p>Gõ tên lớp vào ô "Tìm nhanh" ngoài trang chủ, ví dụ 11A5, rồi bấm vào lớp hiện ra.</p></details>`,
   menu:()=>head('','Menu','Tất cả các mục của trang.')+`<div class="list">`+
-    FOLDERS.filter(f=>sees(f.ai)).map(f=>`<button class="btn" style="--c:#fff" data-open="${f.id}">${K(f.ic)}${esc(f.label)}<span class="go">›</span></button>`).join('')+
+    FOLDERS.filter(f=>sees(f.ai)).map(f=>f.href?`<a class="btn" style="--c:${f.v}" ${lk(f.href)}>${K(f.ic)}${esc(f.label)}<span class="go">›</span></a>`:`<button class="btn" style="--c:${f.v}" data-open="${f.id}">${K(f.ic)}${esc(f.label)}<span class="go">›</span></button>`).join('')+
     `<button class="btn" style="--c:#FBD6EA" data-act="vai">${K('bear-q')}Đổi vai<span class="go">›</span></button></div>`
 };
-const TITLE={menu:{label:'Menu',ic:'paw'}};
+const TITLE={menu:{label:'Menu',ic:'paw'},mau:{label:'Lớp mẫu',ic:'books',ai:'gv',to:1},kiemtra:{label:'Kiểm tra',ic:'tra',to:1},rieng:{label:'Khu riêng',ic:'folder',to:1}};
+
+/* ---------- khung: lớp mẫu, kiểm tra, khu riêng ----------
+   Web thật: mở trang của máy chủ sổ thi đua, mật khẩu do máy chủ kiểm, trang này không giữ mật khẩu.
+   Bản xem trước: không gọi được máy chủ nên dùng trang mẫu trong thư mục mau/. */
+const THAT=location.hostname.endsWith('github.io');
+const MAU=[['gv','Giáo viên'],['to','Tổ trưởng'],['hs','Học sinh']];
+function khung(src){const k=$('#khung');if(k)k.innerHTML=(/^http/.test(src)?`<a class="rieng" href="${esc(src)}" target="_blank" rel="noopener">Không hiện? Mở trang riêng ›</a>`:'')+`<iframe src="${esc(src)}" title="${esc($('#wTitle').textContent)}" allow="clipboard-write"></iframe>`}
+
+/* ---------- thời khóa biểu: đọc thẳng file phần mềm TKB xuất ra ---------- */
+const NGAY=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'],NAY=(d=>d>=1&&d<=6?d-1:0)(new Date().getDay());
+const TK={goc:'/ExportHTML/',ds:null,moc:'',cur:null,buoi:'Sáng',ngay:NAY,xin:0};
+const sach=t=>(t||'').replace(/\s+/g,' ').trim();
+let kho=null;
+async function tep(ten){
+  let h;
+  if(THAT){const x=await fetch(TK.goc+ten);if(!x.ok)throw new Error(ten);h=await x.text()}
+  else{kho=kho||fetch('tkb-mau.json').then(x=>x.json()).then(a=>Object.fromEntries(a.map(o=>[o.f,o.h])));h=(await kho)[ten];if(!h)throw new Error(ten)}
+  return new DOMParser().parseFromString(h,'text/html');
+}
+function dsTkb(){
+  return TK.ds=TK.ds||Promise.all([tep('classes.html'),tep('teachers.html')]).then(([c,t])=>{
+    const A=[],m={};
+    c.querySelectorAll('a[href^="tkb_2bclass_"]').forEach(a=>{const h=a.getAttribute('href');if(!A.some(x=>x.f===h))A.push({k:'lop',f:h,ten:sach(a.textContent)})});
+    t.querySelectorAll('a[href^="tkb_teacher_"]').forEach(a=>{const h=a.getAttribute('href');(m[h]=m[h]||[]).push(sach(a.textContent))});
+    for(const h in m)A.push({k:'gv',f:h,ten:m[h][1]||m[h][0],tat:m[h][0]});
+    const u=sach(c.body.textContent).match(/tác dụng từ:\s*([\d/]+)/);TK.moc=u?u[1]:'';
+    return TK.list=A}).catch(e=>{TK.ds=null;kho=null;throw e});
+}
+async function moTkb(it){
+  const lan=++TK.xin,box=$('#tkbBox');if(!box)return;box.innerHTML='<p class="cho"><span><img src="assets/chuot/vong.png" alt=""><img class="mat" src="assets/chuot/mat.png" alt=""></span>Đang mở…</p>';
+  try{
+    const d=await tep(it.f),o={'Sáng':[],'Chiều':[]};let b='Sáng';
+    d.querySelectorAll('tr').forEach(tr=>{let c=[...tr.children].map(x=>({t:sach(x.textContent),l:x.querySelector('a')?.getAttribute('href')||''}));
+      if(c[0]&&/^(Sáng|Chiều)$/.test(c[0].t)){b=c[0].t;c=c.slice(1)}
+      if(c[0]&&/^\d+$/.test(c[0].t))o[b][c[0].t-1]=c.slice(1,7)});
+    if(lan!==TK.xin)return;
+    TK.cur={...it,o};TK.buoi=co('Sáng')||!co('Chiều')?'Sáng':'Chiều';TK.ngay=NAY;set('bl-tkb',it.f);veTkb();
+  }catch(e){if(lan===TK.xin)box.innerHTML='<p class="note">Không mở được thời khóa biểu này. Kiểm tra mạng rồi thử lại nha.</p>'}
+}
+const co=b=>TK.cur.o[b].some(r=>r&&r.some(c=>c.t));
+const MAUMON=['#FFD9BC','#CFF0FA','#FBD6EA','#E3D2F7','#CDEFD9','#FFF0B8'];
+function o1(c){
+  if(!c||!c.t)return null;const p=c.t.split(' - ').map(sach),lop=TK.cur.k==='lop',mon=lop?p[0]:p[1]||p[0];
+  let h=0;for(const x of mon.split(/[&\s-]/)[0])h=(h*31+x.charCodeAt(0))>>>0;
+  return{mon,phu:lop?p[1]||'':'Lớp '+p[0],l:lop?c.l:(TK.list.find(x=>x.k==='lop'&&x.ten===p[0])||{}).f||'',m:MAUMON[h%6]};
+}
+function veTkb(){
+  const box=$('#tkbBox');if(!box)return;const c=TK.cur,R=c.o[TK.buoi],n=Math.max(R.length,5);
+  const nut=(i,t)=>i.l?`<button data-tkb="${esc(i.l)}">${esc(t)}</button>`:esc(t);
+  box.innerHTML=`<div class="tk1"><h2>${esc(c.k==='lop'?'Lớp '+c.ten:c.ten)}</h2><button class="doi" data-tkb="">Chọn lại</button></div>`+
+    (co('Sáng')&&co('Chiều')?`<div class="tabs">${['Sáng','Chiều'].map(b=>`<button data-buoi="${b}" class="${b===TK.buoi?'on':''}">${b}</button>`).join('')}</div>`:`<p class="note">Buổi ${TK.buoi.toLowerCase()}</p>`)+
+    `<div class="thu">${NGAY.map((d,i)=>`<button data-ngay="${i}" class="${i===TK.ngay?'on':''}" aria-label="${d}">T${i+2}${i===NAY?'<small>nay</small>':''}</button>`).join('')}</div>
+    <ol class="tiet">${[...Array(n)].map((_,p)=>{const i=o1(R[p]?.[TK.ngay]);return i?`<li style="--c:${i.m}"><b>${esc(i.mon)}</b>${nut(i,i.phu)}</li>`:'<li class="tr">Trống</li>'}).join('')}</ol>
+    <table class="tuan"><tr><th>Tiết</th>${NGAY.map((d,i)=>`<th class="${i===NAY?'nay':''}">${d}</th>`).join('')}</tr>${[...Array(n)].map((_,p)=>`<tr><th>${p+1}</th>${NGAY.map((_,k)=>{const i=o1(R[p]?.[k]);return i?`<td style="background:${i.m}"><b>${esc(i.mon)}</b>${nut(i,i.phu)}</td>`:'<td></td>'}).join('')}</tr>`).join('')}</table>`+moc();
+}
+const moc=()=>TK.moc?`<p class="note">Áp dụng từ ${esc(TK.moc)}</p>`:'';
+function chonTkb(){
+  const box=$('#tkbBox');if(!box||!TK.list)return;TK.cur=null;TK.xin++;
+  const q=norm($('#tq').value.trim()).replace(/^lop\s*/,''),L=TK.list.filter(x=>x.k==='lop'&&norm(x.ten).includes(q)),G=q?TK.list.filter(x=>x.k==='gv'&&norm(x.ten+' '+x.tat).includes(q)):[];
+  box.innerHTML=[10,11,12].map(k=>{const a=L.filter(x=>x.ten.startsWith(k));return a.length?`<div class="khoi" style="--kc:${{10:'#CFF0FA',11:'#FBD6EA',12:'#FFF0B8'}[k]}"><h3>Khối ${k}</h3><div class="keys">${a.map(x=>`<button class="key" data-tkb="${x.f}">${esc(x.ten)}</button>`).join('')}</div></div>`:''}).join('')+
+    (G.length?`<div class="list">${G.slice(0,12).map(x=>`<button class="btn" style="--c:#FBD6EA" data-tkb="${x.f}">${esc(x.ten)}<span class="go">›</span></button>`).join('')}</div>`:'')+(L.length||G.length?'':'<p class="note">Không thấy. Gõ tên lớp như 10A7, hoặc tên thầy cô.</p>')+moc();
+}
+function batTkb(){
+  $('#tq').addEventListener('input',chonTkb);
+  $('#tkbBox').innerHTML='<p class="cho"><span><img src="assets/chuot/vong.png" alt=""><img class="mat" src="assets/chuot/mat.png" alt=""></span>Đang mở…</p>';
+  dsTkb().then(()=>{const f=TK.muon||get('bl-tkb');TK.muon='';const it=TK.list.find(x=>x.f===f);it?moTkb(it):chonTkb()})
+    .catch(()=>{const b=$('#tkbBox');if(b)b.innerHTML='<p class="note">Chưa tải được thời khóa biểu. Kiểm tra mạng rồi mở lại nha.</p>'});
+}
 
 /* lớp */
 let cs='cs1';
@@ -756,18 +786,26 @@ function render(id){
   if(f.ai&&!sees(f.ai)){toast('Mục này dành cho giáo viên');closeUI();return}
   cur=id;$('#wTitle').textContent=f.label;$('#wIcon').innerHTML=K(f.ic);
   $('#wBody').innerHTML=VIEW[id]();$('#wBody').scrollTop=0;
+  clearTimeout(hen);mw.classList.toggle('to',id==='tkb'||!!f.to);mw.classList.toggle('kh',!!f.to);
+  if(id==='tkb')batTkb();if(id==='mau')khung('mau/gv.html');
+  if(id==='kiemtra')khung(THAT?TD.web+'?vai=bgh':'mau/bgh.html');if(id==='rieng')khung(THAT?TD.web+'?vai=admin':'mau/admin.html');
   if(id==='lop'){renderClasses();$('#cq').addEventListener('input',renderClasses)}
   if(ov.hidden){opener=document.activeElement;ov.hidden=false;document.body.style.overflow='hidden'}
   mw.classList.remove('full');$('#wX').focus({preventScroll:true});
 }
-function closeUI(){if(ov.hidden)return;ov.hidden=true;cur='';document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
-function go(id){if(location.hash==='#'+id)render(id);else{stk.push(id);location.hash=id}}
-function close(){const n=stk.length;stk=[];if(n&&location.hash)history.go(-n);else{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}closeUI()}}
+function closeUI(){if(ov.hidden)return;ov.hidden=true;cur='';$('#wBody').innerHTML='';document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
+function go(id){clearTimeout(hen);if(location.hash==='#'+id)render(id);else{stk.push(id);location.hash=id}}
+function close(){const n=stk.length;stk=[];if(n&&location.hash){history.go(-n);hen=setTimeout(()=>{if(location.hash)xoaHash()},400)}else xoaHash()}
+let hen=0;
+function xoaHash(){{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}closeUI()}}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!id)stk=[];else if(stk.length>1&&stk[stk.length-2]===id)stk.pop();if(id&&(VIEW[id]))render(id);else{closeUI();if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView()}});
 $('#wX').onclick=close;$('#wMin').onclick=close;$('#wMax').onclick=()=>mw.classList.toggle('full');
 ov.addEventListener('click',e=>{if(e.target===ov)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#gd').hidden)endG();else close()}});
 $('#wBody').addEventListener('click',e=>{
+  const mt=e.target.closest('[data-mau]');if(mt){$$('#mauTab button').forEach(x=>x.classList.toggle('on',x===mt));khung('mau/'+mt.dataset.mau+'.html');return}
+  const tb=e.target.closest('[data-tkb]');if(tb){$('#tq').value='';if(tb.dataset.tkb){const it=TK.list.find(x=>x.f===tb.dataset.tkb);if(it)moTkb(it)}else chonTkb();$('#wBody').scrollTop=0;return}
+  const bu=e.target.closest('[data-buoi],[data-ngay]');if(bu){if(bu.dataset.buoi)TK.buoi=bu.dataset.buoi;else TK.ngay=+bu.dataset.ngay;veTkb();return}
   const t=e.target.closest('#tabs button');if(t){cs=t.dataset.cs;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===t));renderClasses();return}
   const o=e.target.closest('[data-open]');if(o){go(o.dataset.open);return}
   const a=e.target.closest('[data-act="vai"]');if(a){close();setTimeout(()=>$('#vai').scrollIntoView({behavior:'smooth'}),60);return}
@@ -779,21 +817,18 @@ function applyRole(){
   $$('.role').forEach(b=>{const on=b.dataset.v===role;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   $$('#folders [data-ai]').forEach(el=>el.hidden=!sees(el.dataset.ai));
   const r=ROLES.find(x=>x.v===role);
-  $('#who').textContent=r?`Bạn: ${r.label}`:'Chọn vai để xem mục của bạn';
-  $('#goiy').textContent=r?`Đang hiện mục của ${r.label.toLowerCase()}. Chạm lại để xem tất cả.`:'Chạm vào vai của bạn, trang sẽ chỉ hiện mục dành cho bạn.';
   renderTask();
 }
-$('#roles').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;role=role===b.dataset.v?'':b.dataset.v;set('bl-vai',role);applyRole();
+$('#vai').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;role=role===b.dataset.v?'':b.dataset.v;set('bl-vai',role);applyRole();
   if(role&&$('#gd').hidden)setTimeout(()=>$('#folders').scrollIntoView({behavior:'smooth',block:'start'}),120)});
-$('#avaBtn').onclick=()=>$('#vai').scrollIntoView({behavior:'smooth'});
 
 /* ---------- tìm nhanh ---------- */
 function items(){
   const A=[];
-  FOLDERS.filter(f=>sees(f.ai)).forEach(f=>A.push({t:f.label,s:'Mở mục',img:K(f.ic),open:f.id}));
+  FOLDERS.filter(f=>!f.href&&sees(f.ai)).forEach(f=>A.push({t:f.label,s:'Mở mục',img:K(f.ic),open:f.id}));
   tdBtns().forEach(x=>A.push({t:x.m.label,s:'Sổ thi đua',img:K(tdIc[x.m.icon]||'ic-clip'),h:x.h}));
   A.push({t:'Sổ thi đua HK2',s:'Sổ thi đua',img:K('ic-trophy'),h:TD.web});
-  if(tkb)A.push({t:'Thời khóa biểu',s:'Tiện ích',img:K('cal'),h:tkb.href});
+  (TK.list||[]).forEach(x=>A.push({t:x.k==='lop'?'TKB lớp '+x.ten:'TKB '+x.ten,s:'Thời khóa biểu',img:K('cal'),open:'tkb',f:x.f,cls:x.k==='lop'?x.ten:''}));
   if(lct&&sees(lct.ai))A.push({t:'Lịch công tác tuần',s:'Tiện ích',img:K('pencil'),h:lct.href});
   if(sees('gv')){
     CONFIG.toChuyenMon.forEach(t=>A.push({t:t.name.replace(/^\d+\.\s*/,''),s:'Tổ chuyên môn',img:K('books'),h:t.href}));
@@ -812,8 +847,9 @@ function search(){
   $('#res').hidden=false;
 }
 $('#q').addEventListener('input',search);
+$('#q').addEventListener('focus',()=>dsTkb().then(()=>{if(document.activeElement===$('#q'))search()}).catch(()=>{}),{once:true});
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[0]){e.preventDefault();const el=$('#res [data-i="0"]');if(el)el.click()}});
-$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){go(hits[+b.dataset.i].open)}$('#res').hidden=true});
+$('#res').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){const x=hits[+b.dataset.i];TK.muon=x.f||'';go(x.open)}$('#res').hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('#find'))$('#res').hidden=true});
 
 /* ---------- thanh tác vụ ---------- */
@@ -822,8 +858,8 @@ function renderTask(){
     {act:'menu',img:K('paw'),l:'Menu',cls:'st'},
     {h:'#top',img:K('ic-home'),l:'Trang chủ'},
     {open:'thidua',img:K('ic-trophy'),l:'Thi đua'},
-    {h:tkb&&tkb.href,img:K('ic-cal'),l:'TKB'},
-    sees('gv')&&role==='gv'?{open:'lop',img:K('ic-users'),l:'Sổ lớp'}:{open:'thongbao',img:K('ic-bell'),l:'Thông báo'}
+    {open:'tkb',img:K('ic-cal'),l:'TKB'},
+    sees('gv')&&role==='gv'?{open:'lop',img:K('ic-users'),l:'Sổ lớp'}:{open:'lienhe',img:K('ic-phone'),l:'Liên hệ'}
   ];
   $('#taskIn').innerHTML=B.map(b=>b.h?`<a ${b.h==='#top'?'href="#top" data-top="1"':lk(b.h)}>${b.img}${b.l}</a>`
     :`<button class="${b.cls||''}" data-open="${b.open||b.act}">${b.img}${b.l}</button>`).join('');
@@ -839,14 +875,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if
 /* ---------- hướng dẫn từng bước (kiểu Duolingo) ---------- */
 const STEPS=[
   {sel:'#vai',img:'point',t:'Hello! Gấu Nâu đây. Chọn vai của bạn trước nha, trang sẽ chỉ hiện mục dành cho bạn.'},
-  {sel:'#folders .fd:not([hidden])',img:'point',t:'Mỗi folder là một mục. Bấm vào là mở ra cửa sổ, bấm nút ✕ để đóng.'},
+  {sel:'#folders .fd:not([hidden])',img:'point',t:'Mỗi folder là một mục, có gấu canh sẵn. Bấm vào là mở ra cửa sổ, bấm nút ✕ để đóng.'},
   {sel:'#find',img:'point',t:'Cần gì thì gõ vào đây, ví dụ 10A3 hay "thời khóa biểu".'},
   {sel:'#task',img:'point',t:'Thanh dưới đáy để về nhanh. Nút Menu có đủ các mục.'},
-  {sel:'#hello',img:'point',t:'Xong rồi! Muốn xem lại thì bấm chữ Hello! của gấu nha.'}
+  {sel:'#hello',img:'point',t:'Xong rồi! Muốn xem lại thì bấm nút "Gấu chỉ cho!" nha.'}
 ];
 let gi=0;
 function placeG(){
-  const s=STEPS[gi],el=$(s.sel);if(!el){nextG();return}
+  const s=STEPS[gi];if(!s)return;const el=$(s.sel);if(!el){nextG();return}
   const r=el.getBoundingClientRect(),pad=8,sp=$('#spot');
   Object.assign(sp.style,{left:(r.left-pad)+'px',top:(r.top-pad)+'px',width:(r.width+pad*2)+'px',height:(r.height+pad*2)+'px'});
   const tip=$('#tip'),th=tip.offsetHeight||150,vh=innerHeight;
@@ -874,5 +910,6 @@ else if(!get('bl-guide-v2'))setTimeout(()=>{if(ov.hidden)startG()},1200);
 }
 </script>
 <script src="gau-style.js" defer></script>
+<script src="lap-lanh.js" defer></script>
 </body>
 </html>
