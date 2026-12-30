@@ -192,3 +192,50 @@ html.lap:not([data-gs]) body::before,html.lap[data-gs=goc] body::before{animatio
 .cai ol{list-style:none;counter-reset:b;margin:0;padding:0;display:grid;gap:10px;text-align:left}.cai li{counter-increment:b;display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border:3px solid var(--ol);border-radius:14px;font:600 16px/1.35 "Lexend",sans-serif}.cai li::before{content:counter(b);flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--pink)}
 .dinh{position:relative;z-index:12}.nhac{position:absolute;right:0;top:58px;padding:8px 13px;background:var(--ol);color:#fff;border-radius:12px;font:600 14px/1.2 "Lexend",sans-serif}.nhac::before{content:"";position:absolute;right:26px;top:-7px;border:solid transparent;border-width:0 8px 8px;border-bottom-color:var(--ol)}
 @media(min-width:900px){.fold .peek{width:64%}.noi{right:38%;font-size:18px}}
+
+/* ---- sổ thi đua mở ngay trong web ---- */
+#soKhung{position:relative}#soKhung iframe[hidden]{display:none}
+#soCho{position:absolute;inset:0;margin:0;display:grid;place-content:center;text-align:center;font:700 17px/1.4 "Lexend",sans-serif;pointer-events:none}#soCho[hidden]{display:none}
+#soCho::before{content:"";width:130px;height:125px;margin:0 auto 10px;background:url(assets/st/dau-nho.webp) center/contain no-repeat}
+.lap #soCho::before{animation:nhun 1.2s ease-in-out infinite}
+#soRieng{flex:none;padding:9px;text-align:center;background:var(--paper);color:var(--ol);border-top:3px solid var(--ol);font:600 14px/1.3 "Lexend",sans-serif}
+/* 7 folder: hàng cuối nằm giữa */
+#folders{display:flex;flex-wrap:wrap;justify-content:center;--rong:calc(50% - 12px)}#folders .fd{flex:0 0 var(--rong)}
+@media(min-width:900px){#folders{--rong:calc(25% - 36px)}}
+
+/* ---- 3 cửa ---- */
+.ben{display:flex;flex-direction:column}#find{order:2}
+#cuaNha{display:grid;gap:13px;margin-bottom:22px}
+.cong{display:flex;align-items:center;gap:13px;width:100%;min-height:104px;padding:10px 12px 10px 11px;text-align:left;color:var(--ol);background:var(--v);border:3px solid var(--ol);border-radius:20px;box-shadow:4px 4px 0 var(--ol)}
+.vom{flex:none;width:74px;height:82px;display:grid;place-items:center;background:#fff;border:3px solid var(--ol);border-radius:37px 37px 10px 10px;position:relative}.vom::after{content:"";position:absolute;right:6px;top:56%;width:7px;height:7px;border-radius:50%;background:var(--ol)}
+.vom .ic{width:52px;height:52px}
+.chu{flex:1;min-width:0;font:500 16px/1.35 "Lexend",sans-serif}.chu b{display:block;margin-bottom:3px;font:700 21px/1.2 "Lexend",sans-serif}
+.cong .go{flex:none;font:700 32px/1 "Lexend",sans-serif}.cong:active,.cua .va:active{transform:translate(4px,4px);box-shadow:none}
+.lap .cong{transition:transform .16s}.lap .cong:hover{transform:translateY(-4px)}.lap .cong:hover .ic{animation:lacdau 1s ease-in-out infinite}
+/* trong cửa */
+.cd{display:flex;align-items:center;gap:12px;margin-bottom:14px}.cd p{flex:1;margin:0;font:600 17px/1.4 "Lexend",sans-serif}
+.hoi{flex:none;width:52px;height:52px;border:3px solid var(--ol);border-radius:50%;background:var(--gold);color:var(--ol);box-shadow:3px 3px 0 var(--ol);font:800 26px/1 "Lexend",sans-serif}
+.cua .va{box-sizing:border-box;width:100%;background:var(--v);border:3px solid var(--ol);border-radius:18px;box-shadow:4px 4px 0 var(--ol);display:flex;align-items:center;gap:13px;padding:15px 12px;text-align:left;text-decoration:none;color:var(--ol);font:500 16px/1.35 "Lexend",sans-serif}
+.cua .va>span{flex:1;min-width:0}.cua .va b{font-size:19px;margin-bottom:3px}.cua .va .ic{width:54px;height:54px}
+.cua i{display:inline-block;margin-bottom:5px;padding:3px 11px;border-radius:99px;background:var(--ol);color:#fff;font:700 14px/1.3 "Lexend",sans-serif}
+.cua em{flex:none;font:700 28px/1 "Lexend",sans-serif}.cua .nhan{font:700 14px/1.2 "Lexend",sans-serif;padding:5px 10px;border:2.5px solid var(--ol);border-radius:99px;background:#fff}
+.cua .va.sap{background:#fff;border-style:dashed;box-shadow:none}
+#wLui{flex:none;width:40px;height:36px;padding:0 0 4px;border:2.5px solid var(--ol);border-radius:10px;background:#fff;color:var(--ol);font:700 28px/1 "Lexend",sans-serif}
+#mwin .bar .t{font:700 16px/1.2 "Lexend",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mwin .bar .wbtn button{min-width:36px;min-height:36px}#wMin{display:none}
+/* menu */
+.mn{border:3px solid var(--ol);border-radius:18px;overflow:hidden;margin-bottom:14px;background:#fff}
+.mn>*{box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:0;padding:8px 14px;border:0;border-top:2px solid #EAD9F2;background:#fff;color:var(--ol);text-align:left;text-decoration:none;font:600 17px/1.3 "Lexend",sans-serif}
+.mn .mnd{border-top:0;border-bottom:3px solid var(--ol);background:var(--v);font-weight:700;font-size:18px}.mn .mnd .ic{width:36px;height:36px;flex:none}.mn small{margin-left:auto;font:600 14px "Lexend",sans-serif}.mn .sap{color:#7d5a6b}
+#wBody summary,#wBody .list .btn{font-size:17px}#wBody details p{font-size:16px;line-height:1.5}
+.tip p,#tipT{font-size:17px!important;line-height:1.42!important}
+#soLai{display:block;margin:12px auto 0;min-height:48px;padding:0 22px;border:3px solid var(--ol);border-radius:14px;background:var(--gold);color:var(--ol);font:700 17px "Lexend",sans-serif;pointer-events:auto}
+#khoa{display:grid;place-items:center;width:48px;height:48px;margin:12px auto 0;padding:0;border:0;background:none}
+/* 3 folder một hàng */
+#folders{--rong:calc(33.33% - 9px);gap:12px;flex-wrap:nowrap}.folders .fd:last-child:nth-child(odd){width:auto}
+@media(max-width:899px){
+  .hero .prog,.hero .cau{display:none}.stack{margin-bottom:24px}.dinh{margin-bottom:14px}
+  .canh{height:216px}.gau{height:92%;bottom:3%;right:2%}.canh .tr{display:none}.chao h2{font-size:clamp(33px,9.6vw,46px)}
+  #folders .lbl{font-size:15px;padding:6px 8px;text-align:center}.fold{margin-top:36px}
+}
+@media(min-width:900px){#folders{--rong:230px;gap:44px}#find{order:0}.tren{grid-template-columns:1.2fr 1fr}#mwin:not(.to){max-width:560px}}
+@media(max-width:359px){.chu b{font-size:19px}.vom{width:62px}}

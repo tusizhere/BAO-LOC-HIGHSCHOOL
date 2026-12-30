@@ -286,20 +286,17 @@ summary .ic{width:30px;height:30px;flex:none}
       </section></div>
       <div class="ben">
         <div class="find" id="find">
-          <label><svg width="26" height="26" aria-hidden="true"><use href="#s-mg"/></svg><input id="q" type="search" placeholder="Tìm lớp, tổ, tiện ích" autocomplete="off" aria-label="Tìm nhanh lớp, tổ, tiện ích"></label>
+          <label><svg width="26" height="26" aria-hidden="true"><use href="#s-mg"/></svg><input id="q" type="search" placeholder="Tìm lớp, thầy cô, mục" autocomplete="off" aria-label="Tìm nhanh lớp, thầy cô, mục"></label>
           <ul class="res" id="res" hidden></ul>
         </div>
-        <section class="win wv" aria-label="Bạn là ai?">
-          <div class="bar"><span class="bi"><img src="assets/ic/ph.webp" alt=""></span><span class="t">Bạn là ai?</span><span class="wbtn" aria-hidden="true"><span>–</span><span>□</span><span class="x">✕</span></span></div>
-          <div id="vai"></div>
-        </section>
+        <section id="cuaNha" aria-label="Chọn cửa của bạn"></section>
       </div>
     </div>
     <button class="caiapp" id="caiApp" type="button" hidden><img src="assets/app/ava.webp" alt="" width="58" height="58"><span><b>Cài app lên máy</b><small>Có gấu ngoài màn hình, mở một chạm</small></span><i>Cài</i></button>
-    <h2 class="bang"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5H296L278 32 296 59H4L22 32Z" fill="#8F4FD6" stroke="#4F1730" stroke-width="5" stroke-linejoin="round"/><path d="M26 14H274M26 50H274" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6" opacity=".85"/></svg><span>Mục của trường</span></h2>
+    <h2 class="bang"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5H296L278 32 296 59H4L22 32Z" fill="#8F4FD6" stroke="#4F1730" stroke-width="5" stroke-linejoin="round"/><path d="M26 14H274M26 50H274" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6" opacity=".85"/></svg><span>Cho mọi người</span></h2>
     <section class="folders" id="folders" aria-label="Các mục"></section>
   </main>
-  <div class="foot"><div class="hang" id="hang" aria-hidden="true"></div><p>© <span id="yr"></span> THPT Bảo Lộc</p></div>
+  <div class="foot"><div class="hang" id="hang" aria-hidden="true"></div><p>© <span id="yr"></span> THPT Bảo Lộc</p><button id="khoa" type="button" aria-label="Quản trị"><svg viewBox="0 0 40 40" width="26" height="26" aria-hidden="true"><path d="M12 18V13a8 8 0 0 1 16 0v5" fill="none" stroke="#4F1730" stroke-width="3.4"/><rect x="7" y="17" width="26" height="19" rx="5" fill="#FFCB45" stroke="#4F1730" stroke-width="3"/><circle cx="20" cy="25" r="2.6" fill="#4F1730"/><path d="M20 26v5" stroke="#4F1730" stroke-width="3" stroke-linecap="round"/></svg></button></div>
 </div>
 
 <!-- THANH TÁC VỤ -->
@@ -308,7 +305,7 @@ summary .ic{width:30px;height:30px;flex:none}
 <!-- CỬA SỔ -->
 <div class="ov" id="ov" hidden>
   <div class="win mwin" id="mwin" role="dialog" aria-modal="true" aria-labelledby="wTitle">
-    <div class="bar"><span class="bi" id="wIcon"></span><span class="t" id="wTitle">—</span>
+    <div class="bar"><button id="wLui" type="button" aria-label="Quay lại" hidden>‹</button><span class="bi" id="wIcon"></span><span class="t" id="wTitle">—</span>
       <span class="wbtn"><button id="wMin" aria-label="Thu nhỏ">–</button><button id="wMax" aria-label="Phóng to">□</button><button id="wX" class="x" aria-label="Đóng">✕</button></span></div>
     <div class="body" id="wBody"></div>
   </div>
@@ -463,15 +460,9 @@ const CONFIG = {
     { label:"Lịch công tác tuần", href:"", color:"--lime", icon:"note", ai:"gv" }      // dán link lịch công tác vào href
   ],
 
-  /* Web sổ thi đua (tổ trưởng nhập – GVCN duyệt – HS tra cứu) */
+  /* Web sổ thi đua (tổ trưởng của lớp nhập – GVCN duyệt – HS tra cứu) */
   thiDua: {
-    web: "https://script.google.com/macros/s/AKfycbx8-RLU2FxNl1q1SPh8_ozQTC3DCMX9NdOJi_cgQwMV7e-87Fj5MuWEgTQNXFGIJrcC/exec",
-    nut: [
-      { label:"GVCN duyệt & tra cứu",      vai:"gv", color:"--orange", icon:"check",  ai:"gv" },
-      { label:"Xem điểm thi đua của em",   vai:"hs", color:"--lime",   icon:"people", ai:"hs" },
-      { label:"Tổ trưởng nhập điểm tổ",    vai:"",   color:"--cyan",   icon:"note",   ai:"hs" },
-      { label:"Xem điểm thi đua của con",  vai:"hs", color:"--lime",   icon:"people", ai:"ph" }
-    ]
+    web: "https://script.google.com/macros/s/AKfycbx8-RLU2FxNl1q1SPh8_ozQTC3DCMX9NdOJi_cgQwMV7e-87Fj5MuWEgTQNXFGIJrcC/exec"
   },
 
   formHS:  "https://forms.gle/wcMdd21S2c29RBic9",
@@ -570,11 +561,27 @@ const CONFIG = {
 };
 
 
-const ROLES = [
-  { v:"gv", label:"Giáo viên", ic:"kinh", c:"#D9BCF8" },
-  { v:"hs", label:"Học sinh",  ic:"balo", c:"#96DFB4" },
-  { v:"ph", label:"Phụ huynh", ic:"ph", c:"#FFB3D4" },
-  { v:"tt", label:"Tổ trưởng", ic:"star", c:"#FFB787" }
+/* 3 cửa ngoài trang chủ. Mỗi mục: open = mở trong web, h = mở link, buoc = nhãn bước.
+   chi = lời gấu chỉ; muốn sửa chữ thì sửa ở đây, Menu, tìm nhanh, hướng dẫn tự đổi theo. */
+const CUA = [
+  { id:"cua-hs", ten:"Học sinh, phụ huynh", ngan:"Học sinh", ic:"hs", c:"#96DFB4", mo:"Xem điểm thi đua. Tổ trưởng của lớp nhập điểm",
+    muc:[
+      { open:"so-hs", ten:"Xem điểm thi đua", mo:"Học sinh, phụ huynh xem bằng mã tra cứu", ic:"trophy", c:"#FFCB45", chi:"Hello! Muốn coi điểm thì bấm đây. Chọn lớp rồi gõ mã tra cứu 6 số, cô chủ nhiệm phát mã này." },
+      { open:"so-tt", ten:"Tổ trưởng của lớp nhập điểm", mo:"Nhập cho tổ mình rồi gửi cô duyệt", ic:"star", c:"#FFB787", chi:"Em là tổ trưởng của lớp thì bấm đây. Cần mã PIN của tổ. Nhập xong nhớ bấm gửi cô duyệt." }
+    ] },
+  { id:"cua-cn", ten:"Công tác chủ nhiệm", ngan:"Chủ nhiệm", ic:"openbook", c:"#FF9CC8", mo:"Giáo viên chủ nhiệm duyệt bài, nhập điểm, mở sổ lớp",
+    muc:[
+      { h:CONFIG.formHS, buoc:"Bước 1", ten:"Đăng kí Gmail", mo:"Để được mở sổ theo dõi lớp", ic:"mail", c:"#86D3F5", chi:"Hello! Bước 1, thầy cô điền Gmail vô đây để được mở sổ lớp. Đăng kí rồi thì bỏ qua bước này." },
+      { open:"so-gv", buoc:"Bước 2", ten:"Duyệt bài và nhập điểm", mo:"Vào bằng PIN giáo viên chủ nhiệm", ic:"pencil", c:"#FFCB45", chi:"Bước 2, chọn lớp, gõ PIN chủ nhiệm, rồi duyệt bài tổ trưởng của lớp gửi hoặc tự nhập điểm." },
+      { open:"lop", ten:"Sổ theo dõi lớp", mo:"Chọn lớp, mở bằng Gmail đã đăng kí", ic:"book", c:"#C9A0F2", chi:"Sổ theo dõi của từng lớp nằm ở đây. Nhớ mở bằng đúng Gmail đã đăng kí ở bước 1." }
+    ] },
+  { id:"cua-nt", ten:"Công tác nhà trường", ngan:"Nhà trường", ic:"school", c:"#FFCB45", mo:"Giáo viên mở sổ chuyên môn, xem lịch. BGH kiểm tra",
+    muc:[
+      { h:CONFIG.formTCM, ten:"Đăng kí email mở sổ tổ chuyên môn", mo:"Làm trước để được mở sổ", ic:"mail", c:"#86D3F5", chi:"Hello! Thầy cô đăng kí email ở đây trước để được mở sổ tổ chuyên môn." },
+      { open:"tcm", ten:"Sổ các tổ chuyên môn", mo:"Chọn tổ của mình để mở sổ", ic:"users", c:"#96DFB4", chi:"Đăng kí xong thì vô đây, chọn tổ của mình là mở được sổ." },
+      { h:CONFIG.menu[0].href, ten:"Lịch công tác tuần", mo:"Lịch làm việc của trường trong tuần", ic:"cal", c:"#FF9CC8" },
+      { open:"kiemtra", ten:"Ban giám hiệu kiểm tra", mo:"Xem lớp nào đã nhập điểm. Cần mật khẩu", ic:"chart", c:"#FFB787", chi:"Ban giám hiệu bấm đây để xem lớp nào đã nhập điểm, lớp nào chưa. Phải có mật khẩu mới vào được." }
+    ] }
 ];
 
 const QUOTES = [
@@ -585,14 +592,9 @@ const QUOTES = [
 
 /* folder: id cũng là tên trên thanh địa chỉ (#thidua...) */
 const FOLDERS = [
-  { id:"thidua",   label:"Sổ thi đua",      ic:"trophy", v:"#C9A0F2", k:"to c" },
-  { id:"tkb",      label:"Thời khóa biểu",  ic:"cal",    v:"#FF9CC8" },
-  { id:"lop",      label:"Sổ theo dõi lớp", ic:"book",   v:"#86D3F5", ai:"gv" },
-  { id:"tcm",      label:"Tổ chuyên môn",   ic:"users",  v:"#96DFB4", k:"c", ai:"gv" },
-  { id:"tienich",  label:"Tiện ích",        ic:"clip",   v:"#FFA56B" },
-  { id:"quantri",  label:"Quản trị",        ic:"khoa",   v:"#FFCB45", ai:"gv" },
-  { id:"lienhe",   label:"Liên hệ",         ic:"phone",  v:"#FF9088", k:"c" },
-  { id:"huongdan", label:"Hướng dẫn",       ic:"help",   v:"#86D3F5", k:"to be" }
+  { id:"tkb",      label:"Thời khóa biểu",  ic:"cal",    v:"#FFCB45" },
+  { id:"lienhe",   label:"Liên hệ",         ic:"phone",  v:"#FF9088" },
+  { id:"huongdan", label:"Hướng dẫn",       ic:"help",   v:"#86D3F5" }
 ];
 
 {
@@ -633,54 +635,57 @@ $('#qPrev').onclick=()=>showQ(qi-1);$('#qNext').onclick=()=>showQ(qi+1);
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!reduce)setInterval(()=>{qt+=5;if(qt>100)showQ(qi+1);$('#progI').style.width=qt+'%'},300);
 
-/* vai */
-let role=get('bl-vai')||'';
-const sees=ai=>{if(!ai||!role)return true;const r=role==='tt'?'hs':role;return String(ai).split(/\s+/).includes(r)};
-$('#vai').innerHTML=ROLES.map(r=>`<button class="role" style="--v:${r.c}" data-v="${r.v}" aria-pressed="false">${K(r.ic)}${r.label}</button>`).join('');
+/* 3 cửa */
+$('#cuaNha').innerHTML=CUA.map(c=>`<button class="cong" data-cua="${c.id}" style="--v:${c.c}"><span class="vom">${K(c.ic)}</span><span class="chu"><b>${esc(c.ten)}</b>${esc(c.mo)}</span><span class="go" aria-hidden="true">›</span></button>`).join('');
+$('#cuaNha').addEventListener('click',e=>{const b=e.target.closest('.cong');if(b)go(b.dataset.cua)});
+$('#khoa').onclick=()=>go('quantri');
 
 /* folder */
 
-const MF={thidua:'#FF9CC8',tkb:'#FFCB45',lop:'#86D3F5',tcm:'#96DFB4',tienich:'#FFA56B',quantri:'#C9A0F2',lienhe:'#FF9088',huongdan:'#FFCB45'};
+const MF={tkb:'#FFCB45',lienhe:'#FF9088',huongdan:'#86D3F5'};
 const thu=f=>`<span class="fold" style="--f:${MF[f.id]||'#FF9CC8'}"><svg class="b" viewBox="0 0 200 150" aria-hidden="true"><path class="sau" d="M12 24Q12 14 22 14H70Q77 14 81 20L88 30H178Q188 30 188 40V140H12Z"/><rect x="30" y="32" width="140" height="80" rx="4" fill="#fff" stroke="#4F1730" stroke-width="3.500" transform="rotate(-3 100 70)"/></svg>${DG('peek')}<span class="f"><svg viewBox="0 0 200 150" aria-hidden="true"><path class="truoc" d="M18 72H182Q193 72 192 82L188 138Q187 147 178 147H22Q13 147 12 138L8 82Q7 72 18 72Z"/><path d="M22 82H178" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg>${K(f.ic)}</span></span>`;
-$('#folders').innerHTML=FOLDERS.map(f=>{const the=f.href?'a':'button';return `<${the} class="fd" ${f.href?lk(f.href):`data-id="${f.id}"`}${f.ai?` data-ai="${f.ai}"`:''}>${thu(f)}<b class="lbl">${esc(f.label)}</b></${the}>`}).join('');
+$('#folders').innerHTML=FOLDERS.map(f=>{const the=f.href?'a':'button';return `<${the} class="fd" ${f.href?lk(f.href):`data-id="${f.id}"`}>${thu(f)}<b class="lbl">${esc(f.label)}</b></${the}>`}).join('');
 $('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b||!b.dataset.id)return;
   b.classList.add('opening');setTimeout(()=>{b.classList.remove('opening');go(b.dataset.id)},reduce&&!document.documentElement.classList.contains('lap')?0:420)});
 
 /* ---------- nội dung từng cửa sổ ---------- */
 const TD=CONFIG.thiDua;
-const lct=CONFIG.menu.find(m=>/Lịch công tác/i.test(m.label));
+/* trang con hỏi thì trả lời, kể cả khi web đang nằm trong app cũ */
+addEventListener('message',e=>{if(e.data&&e.data.gauStyleAsk&&e.source&&e.source!==window)e.source.postMessage({gsHost:1,gauStyle:document.documentElement.dataset.gs||'goc'},'*')});
+
 const nLop=Object.values(CONFIG.classLinks).reduce((s,o)=>s+Object.values(o).filter(Boolean).length,0);
-const tdColor={'--orange':'#FFD9BC','--lime':'#E3F7C0','--cyan':'#CFF0FA'};
-const tdIc={check:'ic-clip',people:'ic-users',note:'pencil'};
 const tcmColor={'--cyan':'#CFF0FA','--orange':'#FFD9BC','--pink':'#FBD6EA','--lav':'#E3D2F7','--green':'#CDEFD9','--lemon':'#FFF0B8','--lime':'#E3F7C0'};
 const head=(img,t,p)=>`<div class="whead">${img?M(img):''}<div><h2>${esc(t)}</h2>${p?`<p>${p}</p>`:''}</div></div>`;
-const tdBtns=()=>TD.nut.map(m=>{const ai=m.ai+(/^Tổ trưởng/.test(m.label)?' tt':'');
-  return {m,ai,h:TD.web+(m.vai?'?vai='+m.vai:'')}}).filter(x=>!role||sees(x.ai)||(role==='tt'&&/\btt\b/.test(x.ai)));
+/* sổ thi đua mở ngay trong web: đúng trang của máy chủ, dữ liệu và mã không đổi.
+   #so-tt #so-gv #so-hs mở thẳng từng phần (app cũ và link cũ dẫn về đây). */
+const soLink=v=>TD.web+(v==='tt'?'':'?vai='+v);
+function moSo(v){
+  const w=$('#soKhung'),cho=$('#soCho'),a=$('#soRieng');
+  a.href=THAT?soLink(v):'mau/'+(v==='tt'?'to':v)+'.html?xem';
+  if(!navigator.onLine){cho.innerHTML='Mất mạng rồi.<button type="button" id="soLai">Thử lại</button>';$('#soLai').onclick=()=>moSo(v);return}
+  cho.textContent='Gấu đang mở sổ…';
+  const f=document.createElement('iframe');f.title=$('#wTitle').textContent;f.allow='clipboard-write';
+  f.onload=()=>cho.hidden=true;f.src=a.href;w.append(f);
+}
+const nut=m=>{const trong=`${K(m.ic)}<span>${m.buoc?`<i>${m.buoc}</i>`:''}<b>${esc(m.ten)}</b>${esc(m.mo)}</span>`;
+  return m.open?`<button class="va" style="--v:${m.c}" data-open="${m.open}">${trong}<em>›</em></button>`
+    :m.h?`<a class="va" style="--v:${m.c}" ${lk(m.h)}>${trong}<em>›</em></a>`
+    :`<button class="va sap" style="--v:${m.c}" data-soon="${esc(m.ten)} sắp có nha">${trong}<em class="nhan">Sắp có</em></button>`};
+/* cửa nào chứa trang nào: để có nút lùi về đúng cửa */
+const CHA={mau:'quantri',rieng:'quantri'};CUA.forEach(c=>c.muc.forEach(m=>{if(m.open)CHA[m.open]=c.id}));
 
 const VIEW={
-  thidua:()=>head('trophy','Sổ thi đua','Tổ trưởng nhập điểm, GVCN duyệt, học sinh và phụ huynh xem điểm.')+
-    `<div class="list"><a class="btn big" ${lk(TD.web)}>${K('trophy')}<div><b>Sổ thi đua HK2</b><span>Bấm để mở sổ thi đua của trường</span></div><span class="go">›</span></a>`+
-    tdBtns().map(x=>`<a class="btn" style="--c:${tdColor[x.m.color]||'#EADCF9'}" ${lk(x.h)}>${K(tdIc[x.m.icon]||'ic-clip')}${esc(x.m.label)}<span class="go">›</span></a>`).join('')+`</div>`+
-    (role?`<p class="note">Đang hiện nút dành cho ${esc(ROLES.find(r=>r.v===role).label.toLowerCase())}. Đổi vai ở hàng ngay dưới ô tìm kiếm.</p>`:''),
-  tienich:()=>{const T=[
-      {l:"Thời khóa biểu",i:"cal",open:"tkb",c:"#E3D2F7"},
-      {l:"Lịch công tác tuần",i:"pencil",h:lct&&lct.href,c:"#FFF0B8",ai:lct&&lct.ai},
-      {l:"Thống kê thi đua",i:"trophy",h:TD.web,c:"#CFF0FA"},
-      {l:"Sổ theo dõi lớp",i:"users",open:"lop",c:"#FBD6EA",ai:"gv"}
-    ].filter(t=>sees(t.ai));
-    return head('clip','Tiện ích nhanh','Mấy món hay dùng nhất, bấm là mở.')+`<div class="tiles">`+
-    T.map(t=>t.open?`<button class="tile" style="--c:${t.c}" data-open="${t.open}">${K(t.i)}${esc(t.l)}</button>`
-      :`<a class="tile${t.h?'':' soon'}" style="--c:${t.c}" ${lk(t.h)}>${K(t.i)}${esc(t.l)}</a>`).join('')+`</div>`},
+  thidua:()=>'',tienich:()=>'',
   lop:()=>head('book','Sổ theo dõi lớp',`<b>${nLop}</b> lớp đã có sổ. Sổ chỉ mở cho Gmail đã đăng kí.`)+
     `<div class="tabs" id="tabs"><button data-cs="cs1" class="${cs==='cs1'?'on':''}">Cơ sở 1</button><button data-cs="cs2" class="${cs==='cs2'?'on':''}">Cơ sở 2</button></div>
     <label class="srch"><svg width="22" height="22"><use href="#s-mg"/></svg><input id="cq" type="search" placeholder="Tìm lớp, ví dụ 10A3" autocomplete="off" aria-label="Tìm lớp"></label>
-    <div id="classWrap"></div><a class="cta" ${lk(CONFIG.formHS)}>Đăng kí Gmail GVCN và HS để mở sổ</a>`,
+    <div id="classWrap"></div><a class="cta" ${lk(CONFIG.formHS)}>Chưa mở được? Đăng kí Gmail</a>`,
   tcm:()=>head('users','Tổ chuyên môn','Sổ của từng tổ, mở bằng Gmail đã đăng kí.')+`<div class="list">`+
     CONFIG.toChuyenMon.map(t=>{const m=t.name.match(/^(\d+)\.\s*(.*)$/);
       return `<a class="btn" style="--c:${tcmColor[t.color]||'#EADCF9'}" ${lk(t.href)}><span class="num">${m?m[1]:'Σ'}</span>${esc(m?m[2]:t.name)}<span class="go">›</span></a>`}).join('')+
-    `</div><a class="cta" ${lk(CONFIG.formTCM)}>Nhập email để mở sổ tổ chuyên môn</a>`,
-  quantri:()=>head('khoa','Quản trị','')+`<div class="cua">`+
-    [['mau','books','#96DFB4','Lớp mẫu','Dữ liệu giả, bấm thử thoải mái'],['kiemtra','tra','#FFCB45','Kiểm tra','Cần mật khẩu'],['rieng','folder','#FF9CC8','Khu riêng','Cần mật khẩu']]
+    `</div><a class="cta" ${lk(CONFIG.formTCM)}>Chưa mở được? Đăng kí email</a>`,
+  quantri:()=>head('khoa','Quản trị','Dành cho người quản lý trang.')+`<div class="cua">`+
+    [['mau','books','#96DFB4','Lớp mẫu','Dữ liệu giả, bấm thử thoải mái'],['rieng','folder','#FF9CC8','Khu riêng','Cần mật khẩu']]
     .map(x=>`<button class="va" style="--v:${x[2]}" data-open="${x[0]}">${K(x[1])}<span><b>${x[3]}</b>${x[4]}</span></button>`).join('')+`</div>`,
   mau:()=>`<div class="tabs ba" id="mauTab">${MAU.map((m,i)=>`<button data-mau="${m[0]}" class="${i?'':'on'}">${m[1]}</button>`).join('')}</div><div class="khung" id="khung"></div>`,
   kiemtra:()=>`<div class="khung" id="khung"></div>`,
@@ -690,23 +695,29 @@ const VIEW={
     <p>${K('pin')}${esc(c.addr)}</p>
     <p>${K('ic-phone')}<a href="tel:${esc(c.phone.replace(/\s/g,''))}">${esc(c.phone)}</a></p>
     <p>${K('ic-mail')}<a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>`).join(''),
-  huongdan:()=>head('help','Hướng dẫn','Gấu chỉ từng bước, bấm nút xanh là xem.')+
-    `<button class="btn" style="--c:#C8F5A8" id="startG">${K('bub-excl')}Xem hướng dẫn từng bước<span class="go">›</span></button><div style="height:14px"></div>
-    <details><summary>${K('bub-q')}Xem điểm thi đua thế nào?</summary><p>Chọn vai ở hàng dưới ô tìm kiếm, rồi mở ô Sổ thi đua và bấm nút của mình. Học sinh và phụ huynh xem điểm, tổ trưởng nhập điểm tổ, GVCN duyệt.</p></details>
-    <details><summary>${K('bub-q')}Không mở được sổ lớp?</summary><p>Sổ chỉ mở cho Gmail đã đăng kí. GVCN và học sinh bấm nút hồng "Đăng kí Gmail" trong ô Sổ theo dõi lớp, rồi đợi được cấp quyền.</p></details>
-    <details><summary>${K('bub-q')}Đổi vai đã chọn?</summary><p>Chạm vai khác ở hàng ngay dưới ô tìm kiếm. Chạm lại vai đang chọn để xem tất cả các mục.</p></details>
-    <details><summary>${K('bub-q')}Tìm nhanh một lớp?</summary><p>Gõ tên lớp vào ô "Tìm nhanh" ngoài trang chủ, ví dụ 11A5, rồi bấm vào lớp hiện ra.</p></details>`,
-  menu:()=>head('','Menu','Tất cả các mục của trang.')+`<div class="list">`+
-    FOLDERS.filter(f=>sees(f.ai)).map(f=>f.href?`<a class="btn" style="--c:${f.v}" ${lk(f.href)}>${K(f.ic)}${esc(f.label)}<span class="go">›</span></a>`:`<button class="btn" style="--c:${f.v}" data-open="${f.id}">${K(f.ic)}${esc(f.label)}<span class="go">›</span></button>`).join('')+
-    `<button class="btn" style="--c:#FBD6EA" data-act="vai">${K('bear-q')}Đổi vai<span class="go">›</span></button></div>`
+  huongdan:()=>head('help','Hướng dẫn','Bạn vào cửa nào thì bấm cửa đó, gấu chỉ từng bước.')+
+    `<div class="list">${CUA.map(c=>`<button class="btn" style="--c:${c.c}" data-chi="${c.id}">${K(c.ic)}${esc(c.ten)}<span class="go">›</span></button>`).join('')}<button class="btn" style="--c:#fff" data-chi="nha">${K('home')}Trang chủ<span class="go">›</span></button></div><div style="height:16px"></div>`+
+    [['Xem điểm thi đua thế nào?','Vào cửa Học sinh, phụ huynh, bấm Xem điểm thi đua. Chọn lớp rồi gõ mã tra cứu 6 số. Chưa có mã thì hỏi cô chủ nhiệm.'],
+     ['Tổ trưởng của lớp nhập điểm ở đâu?','Vào cửa Học sinh, phụ huynh, bấm Tổ trưởng của lớp nhập điểm. Chọn lớp, chọn tổ, gõ mã PIN của tổ. Nhập xong bấm gửi, cô duyệt rồi mới vào sổ.'],
+     ['Giáo viên chủ nhiệm duyệt bài ở đâu?','Vào cửa Công tác chủ nhiệm, bấm Bước 2: Duyệt bài và nhập điểm. Vào bằng PIN giáo viên chủ nhiệm.'],
+     ['Không mở được sổ lớp?','Sổ lớp chỉ mở cho Gmail đã đăng kí. Vào cửa Công tác chủ nhiệm, làm Bước 1: Đăng kí Gmail, rồi đợi được cấp quyền.'],
+     ['Không mở được sổ tổ chuyên môn?','Vào cửa Công tác nhà trường, bấm dòng Đăng kí email trên cùng, rồi đợi được cấp quyền.'],
+     ['Tìm nhanh một lớp?','Gõ tên lớp vào ô tìm ngoài trang chủ, ví dụ 11A5, rồi bấm vào kết quả hiện ra.']]
+    .map(x=>`<details><summary>${K('bub-q')}${x[0]}</summary><p>${x[1]}</p></details>`).join(''),
+  menu:()=>CUA.map(c=>`<section class="mn" style="--v:${c.c}"><button class="mnd" data-open="${c.id}">${K(c.ic)}${esc(c.ten)}</button>${c.muc.map(m=>m.open?`<button data-open="${m.open}">${esc(m.ten)}</button>`:m.h?`<a ${lk(m.h)}>${esc(m.ten)}</a>`:`<button class="sap" data-soon="${esc(m.ten)} sắp có nha">${esc(m.ten)}<small>Sắp có</small></button>`).join('')}</section>`).join('')+
+    `<section class="mn" style="--v:#fff"><p class="mnd">${K('home')}Cho mọi người</p>${FOLDERS.map(f=>`<button data-open="${f.id}">${esc(f.label)}</button>`).join('')}</section>`
 };
-const TITLE={menu:{label:'Menu',ic:'paw'},mau:{label:'Lớp mẫu',ic:'books',ai:'gv',to:1},kiemtra:{label:'Kiểm tra',ic:'tra',to:1},rieng:{label:'Khu riêng',ic:'folder',to:1}};
+const TITLE={menu:{label:'Menu',ic:'paw'},quantri:{label:'Quản trị',ic:'khoa'},lop:{label:'Sổ theo dõi lớp',ic:'book'},tcm:{label:'Sổ tổ chuyên môn',ic:'users'},mau:{label:'Lớp mẫu',ic:'books',to:1},kiemtra:{label:'Kiểm tra',ic:'tra',to:1},rieng:{label:'Khu riêng',ic:'folder',to:1},
+  'so-hs':{label:'Xem điểm thi đua',ic:'trophy',to:1},'so-tt':{label:'Tổ trưởng của lớp',ic:'star',to:1},'so-gv':{label:'Duyệt bài, nhập điểm',ic:'pencil',to:1}};
+for(const c of CUA){TITLE[c.id]={label:c.ten,ic:c.ic};
+  VIEW[c.id]=()=>`<div class="cd"><p>${esc(c.mo)}</p><button class="hoi" type="button" data-chi="${c.id}" aria-label="Gấu chỉ từng bước">?</button></div><div class="cua">${c.muc.map(nut).join('')}</div>`}
+for(const v of ['tt','gv','hs'])VIEW['so-'+v]=()=>`<div class="khung" id="soKhung"><p id="soCho"></p></div><a id="soRieng" target="_blank" rel="noopener">Không hiện? Mở trang riêng ›</a>`;
 
 /* ---------- khung: lớp mẫu, kiểm tra, khu riêng ----------
    Web thật: mở trang của máy chủ sổ thi đua, mật khẩu do máy chủ kiểm, trang này không giữ mật khẩu.
    Bản xem trước: không gọi được máy chủ nên dùng trang mẫu trong thư mục mau/. */
 const THAT=location.hostname.endsWith('github.io');
-const MAU=[['gv','Giáo viên'],['to','Tổ trưởng'],['hs','Học sinh']];
+const MAU=[['gv','Giáo viên chủ nhiệm'],['to','Tổ trưởng của lớp'],['hs','Học sinh']];
 function khung(src){const k=$('#khung');if(k)k.innerHTML=(/^http/.test(src)?`<a class="rieng" href="${esc(src)}" target="_blank" rel="noopener">Không hiện? Mở trang riêng ›</a>`:'')+`<iframe src="${esc(src)}" title="${esc($('#wTitle').textContent)}" allow="clipboard-write"></iframe>`}
 
 /* ---------- thời khóa biểu: đọc thẳng file phần mềm TKB xuất ra ---------- */
@@ -787,17 +798,19 @@ function renderClasses(){
 /* ---------- mở / đóng cửa sổ ---------- */
 const ov=$('#ov'),mw=$('#mwin');let cur='',opener=null,stk=[];
 function render(id){
+  /* link cũ #thidua, #tienich: về trang chủ, tới 3 cửa */
+  if(id==='thidua'||id==='tienich'){stk=[];xoaHash();$('#cuaNha').scrollIntoView({block:'center'});return}
   const f=FOLDERS.find(x=>x.id===id)||TITLE[id];
   if(!f||!VIEW[id]){closeUI();return}
-  if(f.ai&&!sees(f.ai)){toast('Mục này dành cho giáo viên');closeUI();return}
-  cur=id;$('#wTitle').textContent=f.label;$('#wIcon').innerHTML=K(f.ic);
+  cur=id;$('#wLui').hidden=!CHA[id];$('#wTitle').textContent=f.label;$('#wIcon').innerHTML=K(f.ic);
   $('#wBody').innerHTML=VIEW[id]();$('#wBody').scrollTop=0;
   clearTimeout(hen);mw.classList.toggle('to',id==='tkb'||!!f.to);mw.classList.toggle('kh',!!f.to);
-  if(id==='tkb')batTkb();if(id==='mau')khung('mau/gv.html');
+  if(id.startsWith('so-'))moSo(id.slice(3));if(id==='tkb')batTkb();if(id==='mau')khung('mau/gv.html');
   if(id==='kiemtra')khung(THAT?TD.web+'?vai=bgh':'mau/bgh.html');if(id==='rieng')khung(THAT?TD.web+'?vai=admin':'mau/admin.html');
   if(id==='lop'){renderClasses();$('#cq').addEventListener('input',renderClasses)}
   if(ov.hidden){opener=document.activeElement;ov.hidden=false;document.body.style.overflow='hidden'}
   mw.classList.remove('full');$('#wX').focus({preventScroll:true});
+  if(CHI[id]&&!get('bl-chi-'+id))setTimeout(()=>{if(cur===id&&$('#gd').hidden)chayG(id)},650);
 }
 function closeUI(){if(ov.hidden)return;ov.hidden=true;cur='';$('#wBody').innerHTML='';document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true})}
 function go(id){clearTimeout(hen);if(location.hash==='#'+id)render(id);else{stk.push(id);location.hash=id}}
@@ -817,41 +830,28 @@ if(THAT&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').
 
 function xoaHash(){{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}closeUI()}}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!id)stk=[];else if(stk.length>1&&stk[stk.length-2]===id)stk.pop();if(id&&(VIEW[id]))render(id);else{closeUI();if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView()}});
+$('#wLui').onclick=()=>{const c=CHA[cur];if(stk.length>1&&stk[stk.length-2]===c)history.back();else{if(stk.length)stk[stk.length-1]=c;location.replace('#'+c)}};
 $('#wX').onclick=close;$('#wMin').onclick=close;$('#wMax').onclick=()=>mw.classList.toggle('full');
-ov.addEventListener('click',e=>{if(e.target===ov)close()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#gd').hidden)endG();else close()}});
+ov.addEventListener('click',e=>{if(e.target===ov&&!/^so-/.test(cur))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#gd').hidden)endG();else if(!/^so-/.test(cur))close()}});
 $('#wBody').addEventListener('click',e=>{
   const mt=e.target.closest('[data-mau]');if(mt){$$('#mauTab button').forEach(x=>x.classList.toggle('on',x===mt));khung('mau/'+mt.dataset.mau+'.html');return}
   const tb=e.target.closest('[data-tkb]');if(tb){$('#tq').value='';if(tb.dataset.tkb){const it=TK.list.find(x=>x.f===tb.dataset.tkb);if(it)moTkb(it)}else chonTkb();$('#wBody').scrollTop=0;return}
   const bu=e.target.closest('[data-buoi],[data-ngay]');if(bu){if(bu.dataset.buoi)TK.buoi=bu.dataset.buoi;else TK.ngay=+bu.dataset.ngay;veTkb();return}
   const t=e.target.closest('#tabs button');if(t){cs=t.dataset.cs;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===t));renderClasses();return}
-  const o=e.target.closest('[data-open]');if(o){go(o.dataset.open);return}
-  const a=e.target.closest('[data-act="vai"]');if(a){close();setTimeout(()=>$('#vai').scrollIntoView({behavior:'smooth'}),60);return}
-  if(e.target.closest('#startG')){close();setTimeout(startG,250)}
+  const o=e.target.closest('[data-open]');if(o){const k=o.dataset.open;go(k);return}
+  const ch=e.target.closest('[data-chi]');if(ch){const k=ch.dataset.chi;if(k===cur)chayG(k);else if(k==='nha'){close();setTimeout(()=>chayG(k),500)}else{set('bl-chi-'+k,'1');go(k);setTimeout(()=>chayG(k),650)}}
 });
-
-/* ---------- vai ---------- */
-function applyRole(){
-  $$('.role').forEach(b=>{const on=b.dataset.v===role;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  $$('#folders [data-ai]').forEach(el=>el.hidden=!sees(el.dataset.ai));
-  const r=ROLES.find(x=>x.v===role);
-  renderTask();
-}
-$('#vai').addEventListener('click',e=>{const b=e.target.closest('.role');if(!b)return;role=role===b.dataset.v?'':b.dataset.v;set('bl-vai',role);applyRole();
-  if(role&&$('#gd').hidden)setTimeout(()=>$('#folders').scrollIntoView({behavior:'smooth',block:'start'}),120)});
 
 /* ---------- tìm nhanh ---------- */
 function items(){
   const A=[];
-  FOLDERS.filter(f=>!f.href&&sees(f.ai)).forEach(f=>A.push({t:f.label,s:'Mở mục',img:K(f.ic),open:f.id}));
-  tdBtns().forEach(x=>A.push({t:x.m.label,s:'Sổ thi đua',img:K(tdIc[x.m.icon]||'ic-clip'),h:x.h}));
-  A.push({t:'Sổ thi đua HK2',s:'Sổ thi đua',img:K('ic-trophy'),h:TD.web});
+  CUA.forEach(c=>{A.push({t:c.ten,s:c.mo,img:K(c.ic),open:c.id});c.muc.forEach(m=>{if(m.open||m.h)A.push({t:m.ten,s:c.ten+(m.buoc?' · '+m.buoc:''),img:K(m.ic),open:m.open,h:m.h})})});
+  FOLDERS.forEach(f=>A.push({t:f.label,s:'Cho mọi người',img:K(f.ic),open:f.id}));
   (TK.list||[]).forEach(x=>A.push({t:x.k==='lop'?'TKB lớp '+x.ten:'TKB '+x.ten,s:'Thời khóa biểu',img:K('cal'),open:'tkb',f:x.f,cls:x.k==='lop'?x.ten:''}));
-  if(lct&&sees(lct.ai))A.push({t:'Lịch công tác tuần',s:'Tiện ích',img:K('pencil'),h:lct.href});
-  if(sees('gv')){
-    CONFIG.toChuyenMon.forEach(t=>A.push({t:t.name.replace(/^\d+\.\s*/,''),s:'Tổ chuyên môn',img:K('books'),h:t.href}));
-    Object.entries(CONFIG.classLinks).forEach(([k,o])=>Object.entries(o).forEach(([c,h])=>A.push({t:'Lớp '+c,s:'Sổ theo dõi · '+(k==='cs1'?'Cơ sở 1':'Cơ sở 2'),img:K('ic-users'),h,cls:c})));
-  }
+
+  CONFIG.toChuyenMon.forEach(t=>A.push({t:t.name.replace(/^\d+\.\s*/,''),s:'Sổ tổ chuyên môn',img:K('users'),h:t.href}));
+  Object.entries(CONFIG.classLinks).forEach(([k,o])=>Object.entries(o).forEach(([c,h])=>A.push({t:'Lớp '+c,s:'Sổ theo dõi lớp · '+(k==='cs1'?'Cơ sở 1':'Cơ sở 2'),img:K('book'),h,cls:c})));
   CONFIG.campuses.forEach(c=>A.push({t:'Liên hệ '+c.name,s:c.phone,img:K('ic-phone'),open:'lienhe'}));
   return A;
 }
@@ -873,11 +873,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('#find'))$('#res').hi
 /* ---------- thanh tác vụ ---------- */
 function renderTask(){
   const B=[
-    {act:'menu',img:K('paw'),l:'Menu',cls:'st'},
-    {h:'#top',img:K('ic-home'),l:'Trang chủ'},
-    {open:'thidua',img:K('ic-trophy'),l:'Thi đua'},
-    {open:'tkb',img:K('ic-cal'),l:'TKB'},
-    sees('gv')&&role==='gv'?{open:'lop',img:K('ic-users'),l:'Sổ lớp'}:{open:'lienhe',img:K('ic-phone'),l:'Liên hệ'}
+    {h:'#top',img:K('home'),l:'Trang chủ'},
+    ...CUA.map(c=>({open:c.id,img:K(c.ic),l:c.ngan})),
+    {act:'menu',img:K('paw'),l:'Menu',cls:'st'}
   ];
   $('#taskIn').innerHTML=B.map(b=>b.h?`<a ${b.h==='#top'?'href="#top" data-top="1"':lk(b.h)}>${b.img}${b.l}</a>`
     :`<button class="${b.cls||''}" data-open="${b.open||b.act}">${b.img}${b.l}</button>`).join('');
@@ -891,13 +889,14 @@ $('#task').addEventListener('click',e=>{
 document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(a){e.preventDefault();toast(a.dataset.soon)}});
 
 /* ---------- hướng dẫn từng bước (kiểu Duolingo) ---------- */
-const STEPS=[
-  {sel:'#vai',img:'point',t:'Hello! Gấu Nâu đây. Chọn vai của bạn trước nha, trang sẽ chỉ hiện mục dành cho bạn.'},
-  {sel:'#folders .fd:not([hidden])',img:'point',t:'Mỗi folder là một mục, có gấu canh sẵn. Bấm vào là mở ra cửa sổ, bấm nút ✕ để đóng.'},
-  {sel:'#find',img:'point',t:'Cần gì thì gõ vào đây, ví dụ 10A3 hay "thời khóa biểu".'},
-  {sel:'#task',img:'point',t:'Thanh dưới đáy để về nhanh. Nút Menu có đủ các mục.'},
-  {sel:'#hello',img:'point',t:'Xong rồi! Muốn xem lại thì bấm nút "Gấu chỉ cho!" nha.'}
-];
+const CHI={nha:[
+  {sel:'#cuaNha',t:'Hello! Gấu đây. Trang có 3 cửa, dưới tên cửa có ghi dành cho ai. Bạn là ai thì bấm cửa đó nha.'},
+  {sel:'#folders',t:'Thời khóa biểu, liên hệ và hướng dẫn thì ai cũng xem được, bấm folder là mở.'},
+  {sel:'#find',t:'Cần gì thì gõ vào đây, ví dụ 10A3 hay tên thầy cô.'},
+  {sel:'#hello',t:'Muốn xem lại thì bấm nút này. Trong mỗi cửa cũng có nút "?" để gấu chỉ riêng cửa đó.'}
+]};
+CUA.forEach(c=>CHI[c.id]=[...c.muc.filter(m=>m.chi).map(m=>({sel:`#wBody [${m.open?`data-open="${m.open}"`:`href="${m.h}"`}]`,t:m.chi})),{sel:'#wBody .hoi',t:'Quên thì bấm dấu "?" này, gấu chỉ lại từ đầu.'}]);
+let STEPS=CHI.nha,gKey='nha';
 let gi=0;
 function placeG(){
   const s=STEPS[gi];if(!s)return;const el=$(s.sel);if(!el){nextG();return}
@@ -907,24 +906,26 @@ function placeG(){
   let top=r.bottom+pad+12; if(top+th>vh-8)top=Math.max(8,r.top-pad-12-th);
   tip.style.top=top+'px';
 }
+const k0=el=>el.offsetHeight>innerHeight*.35;
 function showG(){
-  const s=STEPS[gi];$('#tipT').textContent=s.t;$('#tipB').innerHTML=M(s.img);
+  const s=STEPS[gi];$('#tipT').textContent=s.t;$('#tipB').innerHTML=M();
   $('#dots').innerHTML=STEPS.map((_,i)=>`<i class="${i===gi?'on':''}"></i>`).join('');
   $('#gNext').textContent=gi===STEPS.length-1?'Xong!':'Tiếp';
-  const el=$(s.sel);if(el&&s.sel!=='#task')el.scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+  const el=$(s.sel);if(el){el.style.scrollMarginTop=($('#tip').offsetHeight+34)+'px';el.scrollIntoView({block:k0(el)?'start':'center',behavior:reduce?'auto':'smooth'})}
   placeG();setTimeout(placeG,350);setTimeout(placeG,700);
 }
-function startG(){closeUI();gi=0;$('#gd').hidden=false;showG();$('#gNext').focus({preventScroll:true})}
+function chayG(k){if(k==='nha'&&!ov.hidden)closeUI();STEPS=CHI[k];gKey=k;gi=0;$('#gd').hidden=false;showG();$('#gNext').focus({preventScroll:true})}
+const startG=()=>chayG('nha');
 function nextG(){gi++;if(gi>=STEPS.length)endG();else showG()}
-function endG(){$('#gd').hidden=true;set('bl-guide-v2','1')}
+function endG(){$('#gd').hidden=true;set('bl-chi-'+gKey,'1')}
 $('#gNext').onclick=nextG;$('#gSkip').onclick=endG;
 $('#hello').onclick=startG;
 addEventListener('resize',()=>{if(!$('#gd').hidden)placeG()});
-addEventListener('scroll',()=>{if(!$('#gd').hidden)placeG()},{passive:true});
+addEventListener('scroll',()=>{if(!$('#gd').hidden)placeG()},{passive:true,capture:true});
 
-applyRole();
+renderTask();
 if(location.hash&&VIEW[location.hash.slice(1)])render(location.hash.slice(1));
-else if(!get('bl-guide-v2'))setTimeout(()=>{if(ov.hidden)startG()},1200);
+else if(!get('bl-chi-nha'))setTimeout(()=>{if(ov.hidden)startG()},1200);
 }
 </script>
 <script src="gau-style.js" defer></script>

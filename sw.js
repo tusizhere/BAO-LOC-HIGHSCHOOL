@@ -1,5 +1,5 @@
 // Web trường: luôn lấy bản mới trên mạng, mất mạng thì mở bản đã lưu.
-const V='baoloc-1',NEN=new URL('./',self.location).pathname;
+const V='baoloc-2',NEN=new URL('./',self.location).pathname;
 const VO=['./','chan-va.css','gau-style.js','lap-lanh.js','gau-song.js','manifest.webmanifest','assets/st/dau.webp','assets/st/gau-khongmat.webp','assets/st/dau-nho.webp','assets/logo.webp','assets/app/ava.webp','assets/app/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(VO)));self.skipWaiting()});
 self.addEventListener('activate',e=>{

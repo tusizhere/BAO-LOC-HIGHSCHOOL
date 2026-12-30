@@ -40,7 +40,8 @@ var API={
 function mk(ok,no){var o={withSuccessHandler:function(f){return mk(f,no)},withFailureHandler:function(f){return mk(ok,f)}};
  Object.keys(API).forEach(function(k){o[k]=function(){var a=arguments;setTimeout(function(){try{ok&&ok(API[k].apply(null,a))}catch(e){no&&no(e)}},350)}});return o}
 window.google={script:{run:mk()}};
-var b=document.createElement('div');b.id='mauBar';b.textContent=/bgh|admin/.test(location.pathname)?'Bản xem trước · số liệu mẫu · mật khẩu gõ gì cũng vào':'Lớp mẫu · tên và điểm đều là giả';
-b.style.cssText='background:#FFD64D;color:#32183F;font:700 13px Lexend,sans-serif;text-align:center;padding:6px;border-bottom:3px solid #32183F';
+try{['to','gv','hs','bgh','admin'].forEach(function(p){localStorage.setItem('sothidua.'+p+'.A','1');localStorage.setItem('sothidua.'+p+'.B','1')})}catch(e){}
+var b=document.createElement('div');b.id='mauBar';b.textContent=/bgh|admin|xem/.test(location.pathname+location.search)?'Bản xem thử · số liệu giả · mã gõ gì cũng vào':'Lớp mẫu · tên và điểm đều là giả';
+b.style.cssText='background:#FFF3DC;color:#4F1730;font:600 14px Lexend,sans-serif;text-align:center;padding:6px;border-bottom:3px solid #4F1730';
 document.addEventListener('DOMContentLoaded',function(){document.body.insertBefore(b,document.body.firstChild);if(/bgh|admin/.test(location.pathname))return;var n=0,t=setInterval(function(){var l=document.getElementById('lop'),i=document.querySelector('#ma,#pin');if(l&&l.options.length>1){l.selectedIndex=1;l.dispatchEvent(new Event('change'));if(i)i.value='123456';var g=document.querySelector('#toPills .pill');if(g)g.click();clearInterval(t)}if(++n>40)clearInterval(t)},100)});
 })();

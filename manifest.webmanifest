@@ -35,12 +35,20 @@
  ],
  "shortcuts": [
   {
-   "name": "Thời khóa biểu",
-   "url": "./#tkb"
+   "name": "Xem điểm thi đua",
+   "url": "./#so-hs"
   },
   {
-   "name": "Sổ thi đua",
-   "url": "./#thidua"
+   "name": "Tổ trưởng của lớp nhập điểm",
+   "url": "./#so-tt"
+  },
+  {
+   "name": "GVCN duyệt bài",
+   "url": "./#so-gv"
+  },
+  {
+   "name": "Thời khóa biểu",
+   "url": "./#tkb"
   }
  ]
 }

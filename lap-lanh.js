@@ -48,7 +48,7 @@ const ovl=document.getElementById('ov');new MutationObserver(()=>{if(nghi.matche
 const hR=document.documentElement;addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('input'))hR.classList.add('nhan')},true);for(const t of ['pointerup','pointercancel','blur'])addEventListener(t,()=>setTimeout(()=>hR.classList.remove('nhan'),120),true);
 addEventListener('click',e=>{if(!nghi.matches&&(e.clientX||e.clientY))no(e.clientX,e.clientY)},true);
 /* sao nháy: chỉ hiện trên nền caro và quanh gấu, né chữ với nút */
-const NE='.win,.find,.fd,.bang,.task,.ov,.gd,#lapBtn,.foot p,.foot .dg,.caiapp,.gs-panel';
+const NE='.win,.cong,.find,.fd,.bang,.task,.ov,.gd,#lapBtn,.foot p,.foot .dg,.caiapp,.gs-panel';
 setInterval(()=>{if(nghi.matches||document.hidden)return;
   const gau=document.querySelector('.gau').getBoundingClientRect();
   for(let i=0;i<(W>700?6:4);i++){const quanh=i<2&&gau.bottom>0;const x=quanh?ng(gau.left-36,gau.right+24):ng(6,W-6),y=quanh?ng(gau.top-10,gau.bottom-20):ng(6,H-6);
