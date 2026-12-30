@@ -3,11 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#8343A3">
+<meta name="theme-color" content="#9C5EB5">
 <title>THPT Bảo Lộc · Hệ thống thi đua</title>
 <meta name="claude:search" content="Trang chủ của một trường THPT, thiết kế như tấm chăn vá nhiều màu: gấu bông đeo kính đứng trên mép chăn, nền caro tím, mỗi mục là một miếng vải khâu chỉ có hình đính vải. Có ô tìm lớp, chọn vai, thời khóa biểu xem ngay trong trang, khu quản trị có lớp mẫu, câu động viên và thanh điều hướng dưới đáy.">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/avatar-180.png">
+<link rel="icon" href="assets/app/icon-64.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bảo Lộc">
+<script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.hoiCai=e;dispatchEvent(new Event("coCai"))})</script>
+<link rel="apple-touch-icon" href="assets/app/icon-180.png">
 <link rel="preload" as="image" href="assets/st/gau.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,11 +276,10 @@ summary .ic{width:30px;height:30px;flex:none}
         <div class="canh">
           <img class="tr" src="assets/ic/school.webp" alt="">
           <img class="cay" src="assets/ic/plant.webp" alt="">
-          <img class="sp" src="assets/ic/spark.webp" alt="">
-          <div class="chao"><p>Chào mừng đến với</p><h2>Hệ thống<br>thi đua</h2></div>
+          <img class="sp" src="assets/ic/spark.webp" alt=""><i class="may m1"></i><i class="may m2"></i><i class="bang2"></i>
+          <div class="chao"><p>Chào mừng đến với</p><h2 id="chu" aria-label="Hệ thống thi đua">Hệ thống<br>thi đua</h2></div>
           <button id="hello">Gấu chỉ cho!</button>
-          <div class="gau"><div><img src="assets/st/gau.webp" alt="Gấu bông đeo kính, cài nơ tím" width="612" height="920">
-      <svg class="chop" viewBox="0 0 612 920" aria-hidden="true"><clipPath id="mi"><ellipse cx="252.300" cy="397" rx="21.500" ry="30"/><ellipse cx="390.300" cy="397" rx="21.500" ry="30"/></clipPath><g clip-path="url(#mi)"><path d="M200 350h240v90H200z" fill="#CF8480"/><ellipse cx="323" cy="427" rx="63" ry="42" fill="#FFD6C9"/></g><path d="M233 396q19 17 38 0M371 396q19 17 38 0" fill="none" stroke="#5A1A33" stroke-width="7" stroke-linecap="round"/></svg></div></div>
+          <div class="gau" role="button" tabindex="0" aria-label="Chọc gấu"><div><img src="assets/st/gau-khongmat.webp" alt="Gấu bông đeo kính, cài nơ tím" width="612" height="920"><svg viewBox="0 0 612 920" aria-hidden="true"><g class="mm"><ellipse cx="252.300" cy="397" rx="21.500" ry="30"/><ellipse cx="390.300" cy="397" rx="21.500" ry="30"/></g><path class="mc" d="M231 401q21.500-27 43 0M369 401q21.500-27 43 0" style="stroke-width:9"/></svg></div></div>
         </div>
         <div class="prog"><i id="progI"></i></div>
         <div class="cau"><button id="qPrev" aria-label="Câu trước"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11 2 4 8l7 6z" fill="#4F1730"/></svg></button><p id="quote">Cùng nhau nỗ lực, tỏa sáng nhé!</p><button id="qNext" aria-label="Câu tiếp"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 2l7 6-7 6z" fill="#4F1730"/></svg></button></div>
@@ -291,10 +295,11 @@ summary .ic{width:30px;height:30px;flex:none}
         </section>
       </div>
     </div>
+    <button class="caiapp" id="caiApp" type="button" hidden><img src="assets/app/ava.webp" alt="" width="58" height="58"><span><b>Cài app lên máy</b><small>Có gấu ngoài màn hình, mở một chạm</small></span><i>Cài</i></button>
     <h2 class="bang"><svg viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5H296L278 32 296 59H4L22 32Z" fill="#8F4FD6" stroke="#4F1730" stroke-width="5" stroke-linejoin="round"/><path d="M26 14H274M26 50H274" stroke="#fff" stroke-width="2.5" stroke-dasharray="9 6" opacity=".85"/></svg><span>Mục của trường</span></h2>
     <section class="folders" id="folders" aria-label="Các mục"></section>
   </main>
-  <div class="foot"><div class="hang" aria-hidden="true"><img src="assets/gau/sleepy.webp" alt=""><img src="assets/gau/sit.webp" alt=""><img src="assets/gau/wave2.webp" alt=""></div><p>© <span id="yr"></span> THPT Bảo Lộc</p></div>
+  <div class="foot"><div class="hang" id="hang" aria-hidden="true"></div><p>© <span id="yr"></span> THPT Bảo Lộc</p></div>
 </div>
 
 <!-- THANH TÁC VỤ -->
@@ -599,9 +604,10 @@ const lk=h=>h?`href="${esc(h)}"${ext(h)?' target="_blank" rel="noopener"':''}`:'
 const BEAR={trophy:'trophy',celebrate:'trophy',student:'grad',graduate:'grad',backpack:'grad',laptop:'suitcase',mug:'suitcase',megaphone:'point',
   search:'clipboard',checklist:'clipboard',writing:'clipboard',folder:'clipboard',podium:'excited',books:'excited',reading:'excited',calendar:'excited',heart:'excited',
   teaching:'point',idea:'point',thinking:'point',phone:'wave',neutral:'wave',sitting:'sit',sleepy:'sleepy',stressed:'sad'};
-const GAU={trophy:'trophy',cal:'excited',book:'clipboard',users:'grad',clip:'suitcase',khoa:'sit',phone:'wave',help:'point',point:'point',tra:'clipboard',mail:'wave',bell:'wave2',home:'wave2',paw:'wave2'};
-const G=n=>{n=String(n||'').replace(/^bear-/,'');return GAU[n]||BEAR[n]||'sit'};
-const M=(n,alt='')=>`<span class="gb"><img src="assets/gau/${G(n)}.webp" alt="${alt}" decoding="async"></span>`;
+/* chỉ một con gấu cho cả trang: hình không mắt + mắt vẽ riêng để chớp và liếc (gau-song.js) */
+const MAT=(x1,x2,y,rx,ry)=>`<g class="mm"><ellipse cx="${x1}" cy="${y}" rx="${rx}" ry="${ry}"/><ellipse cx="${x2}" cy="${y}" rx="${rx}" ry="${ry}"/></g><path class="mc" d="M${x1-rx} ${y+8}q${rx} ${-ry*.9} ${rx*2} 0M${x2-rx} ${y+8}q${rx} ${-ry*.9} ${rx*2} 0" style="stroke-width:${rx*.42}"/>`;
+const DG=(k='')=>`<span class="dg ${k}"><img src="assets/st/dau.webp" alt="" decoding="async"><svg viewBox="0 0 1095 1051" aria-hidden="true">${MAT(428,707,707,40,56)}</svg></span>`;
+const M=()=>`<span class="gb">${DG()}</span>`;
 const ICOF={'ic-trophy':'trophy','ic-clip':'clip','ic-users':'users','ic-bell':'bell','ic-phone':'phone','ic-help':'help','ic-mail':'mail','ic-home':'home','ic-cal':'cal','bub-excl':'excl','bub-q':'help','bear-q':'users','ic-folder':'clip'};
 const ICON='bell book books cal chart folder heart help home hs laptop mail openbook paw pencil ph phone pin star trophy users'.split(' ');
 const K=n=>{n={'ic-cal':'cal','ic-home':'home','ic-clip':'clip','ic-help':'help','bub-q':'help','bear-q':'users','ic-users':'users'}[n]||ICOF[n]||n;n={kinh:'openbook',balo:'hs',clip:'pencil',khoa:'laptop',tra:'chart',ptag:'pin'}[n]||n;return ICON.includes(n)?`<img class="ic" src="assets/ic/${n}.webp" alt="" decoding="async">`:ART.ic(n)};
@@ -635,7 +641,7 @@ $('#vai').innerHTML=ROLES.map(r=>`<button class="role" style="--v:${r.c}" data-v
 /* folder */
 
 const MF={thidua:'#FF9CC8',tkb:'#FFCB45',lop:'#86D3F5',tcm:'#96DFB4',tienich:'#FFA56B',quantri:'#C9A0F2',lienhe:'#FF9088',huongdan:'#FFCB45'};
-const thu=f=>`<span class="fold" style="--f:${MF[f.id]||'#FF9CC8'}"><svg class="b" viewBox="0 0 200 150" aria-hidden="true"><path class="sau" d="M12 24Q12 14 22 14H70Q77 14 81 20L88 30H178Q188 30 188 40V140H12Z"/><rect x="30" y="32" width="140" height="80" rx="4" fill="#fff" stroke="#4F1730" stroke-width="3.500" transform="rotate(-3 100 70)"/></svg><img class="peek" src="assets/gau/${G(f.ic)}.webp" alt="" decoding="async"><span class="f"><svg viewBox="0 0 200 150" aria-hidden="true"><path class="truoc" d="M18 72H182Q193 72 192 82L188 138Q187 147 178 147H22Q13 147 12 138L8 82Q7 72 18 72Z"/><path d="M22 82H178" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg>${K(f.ic)}</span></span>`;
+const thu=f=>`<span class="fold" style="--f:${MF[f.id]||'#FF9CC8'}"><svg class="b" viewBox="0 0 200 150" aria-hidden="true"><path class="sau" d="M12 24Q12 14 22 14H70Q77 14 81 20L88 30H178Q188 30 188 40V140H12Z"/><rect x="30" y="32" width="140" height="80" rx="4" fill="#fff" stroke="#4F1730" stroke-width="3.500" transform="rotate(-3 100 70)"/></svg>${DG('peek')}<span class="f"><svg viewBox="0 0 200 150" aria-hidden="true"><path class="truoc" d="M18 72H182Q193 72 192 82L188 138Q187 147 178 147H22Q13 147 12 138L8 82Q7 72 18 72Z"/><path d="M22 82H178" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></svg>${K(f.ic)}</span></span>`;
 $('#folders').innerHTML=FOLDERS.map(f=>{const the=f.href?'a':'button';return `<${the} class="fd" ${f.href?lk(f.href):`data-id="${f.id}"`}${f.ai?` data-ai="${f.ai}"`:''}>${thu(f)}<b class="lbl">${esc(f.label)}</b></${the}>`}).join('');
 $('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b||!b.dataset.id)return;
   b.classList.add('opening');setTimeout(()=>{b.classList.remove('opening');go(b.dataset.id)},reduce&&!document.documentElement.classList.contains('lap')?0:420)});
@@ -797,6 +803,18 @@ function closeUI(){if(ov.hidden)return;ov.hidden=true;cur='';$('#wBody').innerHT
 function go(id){clearTimeout(hen);if(location.hash==='#'+id)render(id);else{stk.push(id);location.hash=id}}
 function close(){const n=stk.length;stk=[];if(n&&location.hash){history.go(-n);hen=setTimeout(()=>{if(location.hash)xoaHash()},400)}else xoaHash()}
 let hen=0;
+/* cài app */
+$('#hang').innerHTML=DG();
+const daCai=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true,UA=navigator.userAgent;
+const iOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1),trongApp=/Zalo|FBAN|FBAV|Instagram|Line\//i.test(UA);
+$('#caiApp').hidden=daCai;
+TITLE.caiapp={label:'Cài app',ic:'heart'};
+VIEW.caiapp=()=>{const b=trongApp?['Bấm nút ba chấm ở góc trên','Chọn Mở bằng trình duyệt',iOS?'Mở bằng Safari rồi bấm lại Cài app':'Mở bằng Chrome rồi bấm lại Cài app']:iOS?['Mở trang này bằng Safari','Bấm nút Chia sẻ (ô vuông có mũi tên lên)','Chọn Thêm vào MH chính, bấm Thêm']:/Android/.test(UA)?['Bấm nút ba chấm ở góc trên Chrome','Chọn Thêm vào màn hình chính hoặc Cài đặt ứng dụng','Bấm Cài đặt là xong']:['Mở trang này bằng Chrome hoặc Edge','Bấm hình cài đặt ở cuối thanh địa chỉ','Bấm Cài đặt là xong'];
+  return `<div class="cai"><img src="assets/app/icon-192.png" alt="Hình app" width="132" height="132"><h2>THPT Bảo Lộc</h2>${THAT?'':'<p class="note">Đây là bản xem thử, cài app ở web thật nha.</p>'}<ol>${b.map(x=>`<li>${x}</li>`).join('')}</ol></div>`};
+$('#caiApp').onclick=async()=>{const h=window.hoiCai;if(!h)return go('caiapp');window.hoiCai=null;h.prompt();const k=await h.userChoice;if(k.outcome==='accepted')$('#caiApp').hidden=true};
+addEventListener('appinstalled',()=>{$('#caiApp').hidden=true;toast('Cài xong rồi, ra màn hình chính tìm gấu nha')});
+if(THAT&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 function xoaHash(){{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}closeUI()}}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!id)stk=[];else if(stk.length>1&&stk[stk.length-2]===id)stk.pop();if(id&&(VIEW[id]))render(id);else{closeUI();if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView()}});
 $('#wX').onclick=close;$('#wMin').onclick=close;$('#wMax').onclick=()=>mw.classList.toggle('full');
@@ -911,5 +929,6 @@ else if(!get('bl-guide-v2'))setTimeout(()=>{if(ov.hidden)startG()},1200);
 </script>
 <script src="gau-style.js" defer></script>
 <script src="lap-lanh.js" defer></script>
+<script src="gau-song.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,46 @@
+{
+ "id": "/BAO-LOC-HIGHSCHOOL/",
+ "name": "THPT Bảo Lộc",
+ "short_name": "Bảo Lộc",
+ "description": "Sổ thi đua, thời khóa biểu, sổ theo dõi lớp của trường THPT Bảo Lộc",
+ "lang": "vi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#9C5EB5",
+ "theme_color": "#9C5EB5",
+ "icons": [
+  {
+   "src": "assets/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/app/maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "assets/app/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Thời khóa biểu",
+   "url": "./#tkb"
+  },
+  {
+   "name": "Sổ thi đua",
+   "url": "./#thidua"
+  }
+ ]
+}

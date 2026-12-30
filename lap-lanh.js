@@ -9,7 +9,7 @@ function dat(){R.classList.toggle('lap',!nghi.matches);nut.setAttribute('aria-pr
   nut.innerHTML='<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z" fill="#FF9CC8" stroke="#4F1730" stroke-width="2.500" stroke-linejoin="round"/></svg><span>'+(nghi.matches?'Bật':'Tắt')+'<i> lấp lánh</i></span>';
   if(roi){roi.remove();roi=0}if(nghi.matches)return;
   /* mưa đầu gấu, tim, sao, bàn chân rơi sau lưng trang */
-  roi=document.createElement('div');roi.id='roi';roi.setAttribute('aria-hidden','true');const L=['gau/head','ic/heart','ic/star','ic/paw'],n=innerWidth>700?22:12;
+  roi=document.createElement('div');roi.id='roi';roi.setAttribute('aria-hidden','true');const L=['st/dau-nho','ic/heart','ic/star','ic/paw'],n=innerWidth>700?22:12;
   for(let i=0;i<n;i++){const im=new Image();im.src='assets/'+L[i%4]+'.webp';im.alt='';const w=(i%4?24:38)+Math.random()*14,t=11+Math.random()*10;im.style.cssText=`left:${(i+Math.random()*.7)/n*100}%;width:${w}px;animation-duration:${t}s;animation-delay:-${Math.random()*t}s`;roi.append(im)}
   document.body.prepend(roi)}
 dat();nut.addEventListener('click',()=>{nghi.matches=!nghi.matches;nho(nghi.matches?'0':'1');dat()});
@@ -48,7 +48,7 @@ const ovl=document.getElementById('ov');new MutationObserver(()=>{if(nghi.matche
 const hR=document.documentElement;addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.target.closest('input'))hR.classList.add('nhan')},true);for(const t of ['pointerup','pointercancel','blur'])addEventListener(t,()=>setTimeout(()=>hR.classList.remove('nhan'),120),true);
 addEventListener('click',e=>{if(!nghi.matches&&(e.clientX||e.clientY))no(e.clientX,e.clientY)},true);
 /* sao nháy: chỉ hiện trên nền caro và quanh gấu, né chữ với nút */
-const NE='.win,.find,.fd,.bang,.task,.ov,.gd,#lapBtn,.foot p,.foot img,.gs-panel';
+const NE='.win,.find,.fd,.bang,.task,.ov,.gd,#lapBtn,.foot p,.foot .dg,.caiapp,.gs-panel';
 setInterval(()=>{if(nghi.matches||document.hidden)return;
   const gau=document.querySelector('.gau').getBoundingClientRect();
   for(let i=0;i<(W>700?6:4);i++){const quanh=i<2&&gau.bottom>0;const x=quanh?ng(gau.left-36,gau.right+24):ng(6,W-6),y=quanh?ng(gau.top-10,gau.bottom-20):ng(6,H-6);
